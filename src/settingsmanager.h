@@ -37,6 +37,7 @@ public:
         MenuBarEnabled,
         FullScreenDetails,
         CtrlDragWindow,
+        GpuRendering,
         // Image settings
         FilteringEnabled,
         ScalingEnabled,

@@ -392,6 +392,19 @@
             </property>
            </widget>
           </item>
+          <item row="16" column="1">
+           <widget class="QCheckBox" name="gpuRenderingCheckbox">
+            <property name="toolTip">
+             <string>Experimental: renders images with hardware acceleration. If the image area renders blank, disable this option. Applies to new windows</string>
+            </property>
+            <property name="text">
+             <string>&amp;GPU rendering (experimental)</string>
+            </property>
+            <property name="checked">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </widget>

@@ -117,11 +117,15 @@ public:
     QImage matchCurrentRotation(const QImage &imageToRotate);
     QPixmap matchCurrentRotation(const QPixmap &pixmapToRotate);
 
+    // Maximum texture dimension in pixels for the display pixmap; 0 disables capping
+    void setTextureLimit(int limit) { textureLimit = limit; updateDisplayPixmap(); }
+
     QPixmap scaleExpensively(const int desiredWidth, const int desiredHeight);
     QPixmap scaleExpensively(const QSizeF desiredSize);
 
     // returned const reference is read-only
     const QPixmap &getLoadedPixmap() const { return loadedPixmap; }
+    const QPixmap &getDisplayPixmap() const { return displayPixmap; }
     const QMovie &getLoadedMovie() const { return loadedMovie; }
     const FileDetails &getCurrentFileDetails() const { return currentFileDetails; }
     int getCurrentRotation() const { return currentRotation; }
@@ -139,9 +143,14 @@ signals:
 protected:
     void loadEmptyPixmap();
     FileDetails getEmptyFileDetails();
+    void updateDisplayPixmap();
 
 private:
     QPixmap loadedPixmap;
+    // Capped-size copy of loadedPixmap used for display; matches loadedPixmap when
+    // no texture limit is set
+    QPixmap displayPixmap;
+    int textureLimit = 0;
     QMovie loadedMovie;
 
     FileDetails currentFileDetails;

@@ -216,6 +216,7 @@ void QVImageCore::loadPixmap(const ReadData &readData)
     }
 
     loadedPixmap = QPixmap::fromImage(matchCurrentRotation(readData.image));
+    updateDisplayPixmap();
 
     // Set file details
     currentFileDetails.isPixmapLoaded = true;
@@ -265,9 +266,26 @@ void QVImageCore::closeImage()
     loadEmptyPixmap();
 }
 
+void QVImageCore::updateDisplayPixmap()
+{
+    // GPU viewports cannot sample textures larger than the driver limit; display uses
+    // a downscaled copy while the full-size pixmap remains the decode source
+    if (textureLimit <= 0 || loadedPixmap.isNull()
+        || (loadedPixmap.width() <= textureLimit && loadedPixmap.height() <= textureLimit)) {
+        displayPixmap = loadedPixmap;
+        return;
+    }
+
+    const QSize cappedSize = loadedPixmap.size().scaled(textureLimit, textureLimit,
+                                                        Qt::KeepAspectRatio);
+    displayPixmap = loadedPixmap.scaled(cappedSize, Qt::KeepAspectRatio,
+                                        Qt::SmoothTransformation);
+}
+
 void QVImageCore::loadEmptyPixmap()
 {
     loadedPixmap = QPixmap();
+    updateDisplayPixmap();
     loadedMovie.stop();
     loadedMovie.setFileName("");
 
@@ -590,6 +608,7 @@ void QVImageCore::upgradePixmap(const ReadData &readData)
         return;
 
     loadedPixmap = QPixmap::fromImage(matchCurrentRotation(readData.image));
+    updateDisplayPixmap();
     currentFileDetails.loadedPixmapSize = loadedPixmap.size();
     if (readData.imageSize.isValid())
         currentFileDetails.baseImageSize = readData.imageSize;
@@ -750,6 +769,7 @@ void QVImageCore::rotateImage(int rotation)
     }
 
     loadedPixmap.convertFromImage(transformedImage);
+    updateDisplayPixmap();
 
     currentFileDetails.loadedPixmapSize = QSize(loadedPixmap.width(), loadedPixmap.height());
     emit updateLoadedPixmapItem();
@@ -784,13 +804,19 @@ QPixmap QVImageCore::scaleExpensively(const QSizeF desiredSize)
     if (!currentFileDetails.isPixmapLoaded)
         return QPixmap();
 
-    QSize size = QSize(loadedPixmap.width(), loadedPixmap.height());
+    // When a texture limit is set (GPU path), downscaling from the capped copy is much
+    // cheaper and visually identical for fit-sized targets
+    const QPixmap &sourcePixmap = textureLimit > 0 ? displayPixmap : loadedPixmap;
+    if (sourcePixmap.isNull())
+        return QPixmap();
+
+    QSize size = QSize(sourcePixmap.width(), sourcePixmap.height());
     size.scale(desiredSize.toSize(), Qt::KeepAspectRatio);
 
     // Get the current frame of the animation if this is an animation
     QPixmap relevantPixmap;
     if (!currentFileDetails.isMovieLoaded) {
-        relevantPixmap = loadedPixmap;
+        relevantPixmap = sourcePixmap;
     } else {
         relevantPixmap = loadedMovie.currentPixmap();
         relevantPixmap = matchCurrentRotation(relevantPixmap);

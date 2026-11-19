@@ -55,6 +55,7 @@ public:
         return imageCore.getCurrentFileDetails();
     }
     const QPixmap &getLoadedPixmap() const { return imageCore.getLoadedPixmap(); }
+    const QPixmap &getDisplayPixmap() const { return imageCore.getDisplayPixmap(); }
     const QMovie &getLoadedMovie() const { return imageCore.getLoadedMovie(); }
 
 signals:

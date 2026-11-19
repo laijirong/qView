@@ -13,6 +13,31 @@
 #include <QtMath>
 #include <QGestureEvent>
 #include <QScrollBar>
+#if QT_VERSION >= QT_VERSION_CHECK(5, 4, 0)
+#include <QOpenGLWidget>
+#include <QOpenGLFunctions>
+#endif
+
+// File-scope so AUTOMOC picks it up; see the moc include at the bottom of this file
+class GpuViewport : public QOpenGLWidget
+{
+    Q_OBJECT
+
+public:
+    using QOpenGLWidget::QOpenGLWidget;
+
+signals:
+    void textureLimitResolved(int limit);
+
+protected:
+    void initializeGL() override
+    {
+        QOpenGLWidget::initializeGL();
+        GLint maxTextureSize = 0;
+        context()->functions()->glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTextureSize);
+        emit textureLimitResolved(maxTextureSize);
+    }
+};
 
 QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
 {
@@ -30,6 +55,25 @@ QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
     // Scene setup
     auto *scene = new QGraphicsScene(-1000000.0, -1000000.0, 2000000.0, 2000000.0, this);
     setScene(scene);
+
+    // Optional GPU-accelerated rendering; falls back to the raster viewport when the
+    // OpenGL context cannot be created (e.g. some remote desktop sessions)
+    if (qvGetSettingBool(GpuRendering)) {
+        auto *gpuViewport = new GpuViewport;
+        setViewport(gpuViewport);
+        setViewportUpdateMode(QGraphicsView::FullViewportUpdate);
+        connect(gpuViewport, &GpuViewport::textureLimitResolved, this, [this](int limit) {
+            imageCore.setTextureLimit(qMin(limit, 8192));
+        });
+        QTimer::singleShot(0, this, [this, gpuViewport]() {
+            // The context is created on first show; if that failed, revert to raster
+            if (!gpuViewport->isValid()) {
+                imageCore.setTextureLimit(0);
+                setViewport(new QWidget);
+                gpuViewport->deleteLater();
+            }
+        });
+    }
 
     // Initialize other variables
     currentScale = 1.0;
@@ -409,6 +453,11 @@ void QVGraphicsView::zoom(qreal scaleFactor, const QPoint &pos)
 
 void QVGraphicsView::scaleExpensively()
 {
+    // The GPU resamples with bilinear filtering; only pre-scale on the CPU when
+    // shrinking far enough that GPU bilinear downscaling would alias
+    if (qobject_cast<QOpenGLWidget *>(viewport()) && currentScale >= 0.5)
+        return;
+
     // Determine if mirrored or flipped
     bool mirrored = false;
     if (transform().m11() < 0)
@@ -473,7 +522,7 @@ void QVGraphicsView::makeUnscaled()
     if (getCurrentFileDetails().isMovieLoaded)
         loadedPixmapItem->setPixmap(getLoadedMovie().currentPixmap());
     else
-        loadedPixmapItem->setPixmap(getLoadedPixmap());
+        loadedPixmapItem->setPixmap(getDisplayPixmap());
 
     setTransform(absoluteTransform);
 
@@ -512,7 +561,7 @@ void QVGraphicsView::animatedFrameChanged(QRect rect)
 void QVGraphicsView::updateLoadedPixmapItem()
 {
     // set pixmap and offset
-    loadedPixmapItem->setPixmap(getLoadedPixmap());
+    loadedPixmapItem->setPixmap(getDisplayPixmap());
     scaledSize = loadedPixmapItem->boundingRect().size().toSize();
 
     resetScale();
@@ -868,3 +917,5 @@ void QVGraphicsView::rotateImage(int rotation)
 {
     imageCore.rotateImage(rotation);
 }
+
+#include "qvgraphicsview.moc"

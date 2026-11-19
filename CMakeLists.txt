@@ -28,7 +28,7 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
 # Find required Qt components
-find_package(Qt6 QUIET COMPONENTS Core Gui Network Widgets Svg)
+find_package(Qt6 QUIET COMPONENTS Core Gui Network Widgets Svg OpenGLWidgets)
 if(Qt6_FOUND)
     set(QT_VERSION_MAJOR 6)
     set(QT_VERSION ${Qt6_VERSION})
@@ -140,6 +140,10 @@ endif()
 add_executable(${PROJECT_NAME} ${EXECUTABLE_TYPE} ${PROJECT_SOURCES} ${PROJECT_HEADERS} ${PROJECT_FORMS} ${PROJECT_RESOURCES})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Svg)
+if(QT_VERSION_MAJOR EQUAL 6)
+    # GPU-accelerated rendering viewport (QOpenGLWidget moved here in Qt 6)
+    target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::OpenGLWidgets)
+endif()
 
 # Set the executable name to lowercase on Linux
 if(UNIX AND NOT APPLE)
