@@ -31,6 +31,9 @@ QVImageCore::QVImageCore(QObject *parent) : QObject(parent)
     connect(&loadFutureWatcher, &QFutureWatcher<ReadData>::finished, this,
             [this]() { loadPixmap(loadFutureWatcher.result()); });
 
+    connect(&fullLoadFutureWatcher, &QFutureWatcher<ReadData>::finished, this,
+            [this]() { upgradePixmap(fullLoadFutureWatcher.result()); });
+
     largestDimension = 0;
     const auto screenList = QGuiApplication::screens();
     for (auto const &screen : screenList) {
@@ -88,12 +91,18 @@ void QVImageCore::loadFile(const QString &fileName, bool isReloading)
     QColorSpace targetColorSpace = getTargetColorSpace();
     QString cacheKey = getPixmapCacheKey(sanitaryFileName, fileInfo.size(), targetColorSpace);
 
+    // Files large enough to benefit from it are shown as a downscaled preview first;
+    // the full-size decode then replaces it in the background.
+    const QSize previewTargetSize = isReloading ? QSize() : getPreviewTargetSize(sanitaryFileName);
+
     // check if cached already before loading the long way
     auto *cachedData = isReloading ? nullptr : QVImageCore::imageCache.take(cacheKey);
     if (cachedData != nullptr) {
         ReadData readData = *cachedData;
         delete cachedData;
         loadPixmap(readData);
+        if (readData.isPreview && previewTargetSize.isValid())
+            startFullDecode(sanitaryFileName, targetColorSpace);
     }
     // or see if the preloader is already working on it
     else if (preloadFilesInProgress.contains(sanitaryFileName)) {
@@ -101,21 +110,29 @@ void QVImageCore::loadFile(const QString &fileName, bool isReloading)
     } else {
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         loadFutureWatcher.setFuture(QtConcurrent::run(this, &QVImageCore::readFile,
-                                                      sanitaryFileName, targetColorSpace));
+                                                      sanitaryFileName, targetColorSpace,
+                                                      previewTargetSize));
 #else
         loadFutureWatcher.setFuture(QtConcurrent::run(&QVImageCore::readFile, this,
-                                                      sanitaryFileName, targetColorSpace));
+                                                      sanitaryFileName, targetColorSpace,
+                                                      previewTargetSize));
 #endif
+        if (previewTargetSize.isValid())
+            startFullDecode(sanitaryFileName, targetColorSpace);
     }
 }
 
 QVImageCore::ReadData QVImageCore::readFile(const QString &fileName,
-                                            const QColorSpace &targetColorSpace)
+                                            const QColorSpace &targetColorSpace,
+                                            const QSize &previewTargetSize)
 {
     QImageReader imageReader;
     imageReader.setAutoTransform(true);
 
     imageReader.setFileName(fileName);
+
+    if (previewTargetSize.isValid())
+        imageReader.setScaledSize(previewTargetSize);
 
     QImage readImage;
     if (imageReader.format() == "svg" || imageReader.format() == "svgz") {
@@ -130,11 +147,13 @@ QVImageCore::ReadData QVImageCore::readFile(const QString &fileName,
         readImage = imageReader.read();
     }
 
+    if (readImage.format() != QImage::Format::Format_ARGB32_Premultiplied) {
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    readImage.convertTo(QImage::Format::Format_ARGB32_Premultiplied);
+        readImage.convertTo(QImage::Format::Format_ARGB32_Premultiplied);
 #else
-    readImage = readImage.convertToFormat(QImage::Format::Format_ARGB32_Premultiplied);
+        readImage = readImage.convertToFormat(QImage::Format::Format_ARGB32_Premultiplied);
 #endif
+    }
     // Handle color space information
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0) && QT_VERSION < QT_VERSION_CHECK(6, 7, 2)
@@ -158,9 +177,13 @@ QVImageCore::ReadData QVImageCore::readFile(const QString &fileName,
 
     QFileInfo fileInfo(fileName);
 
-    ReadData readData = { readImage,        fileInfo.absoluteFilePath(),
-                          fileInfo.size(),  imageReader.size(),
-                          targetColorSpace, {} };
+    ReadData readData = { readImage,
+                          fileInfo.absoluteFilePath(),
+                          fileInfo.size(),
+                          imageReader.size(),
+                          targetColorSpace,
+                          {},
+                          previewTargetSize.isValid() };
 
     if (readImage.isNull()) {
         readData.errorData = { true, imageReader.error(), imageReader.errorString() };
@@ -205,7 +228,9 @@ void QVImageCore::loadPixmap(const ReadData &readData)
         currentFileDetails.baseImageSize = currentFileDetails.loadedPixmapSize;
     }
 
-    addToCache(std::move(readData));
+    // Previews are not cached; the full-size decode replaces them and gets cached instead
+    if (!readData.isPreview)
+        addToCache(std::move(readData));
 
     // Animation detection
     loadedMovie.setFormat("");
@@ -424,39 +449,45 @@ void QVImageCore::updateFolderInfo(QString dirPath)
 
 void QVImageCore::requestCaching()
 {
-    int preloadingMode = qvGetSettingInt(PreloadingMode);
-    if (preloadingMode == 0) {
+    int preloadingDistance = qvGetSettingInt(PreloadingDistance);
+    if (preloadingDistance == 0) {
         QVImageCore::imageCache.clear();
         return;
     }
 
     QColorSpace targetColorSpace = getTargetColorSpace();
 
-    int preloadingDistance = 1;
+    const int loadedIndex = currentFileDetails.loadedIndexInFolder;
+    const int fileCount = currentFileDetails.folderFileInfoList.length();
+    if (loadedIndex == -1 || fileCount == 0)
+        return;
 
-    if (preloadingMode > 1)
-        preloadingDistance = 4;
+    QList<int> indexesToPreload;
+    if (qvGetSettingBool(PreloadingDirectional) && preloadDirection != 0) {
+        // Only preload in the browsing direction
+        for (int i = 1; i <= preloadingDistance; i++)
+            indexesToPreload.append(loadedIndex + preloadDirection * i);
+    } else if (qvGetSettingBool(PreloadingDirectional)) {
+        // Direction unknown (e.g. initial load): cover both neighbors
+        indexesToPreload.append(loadedIndex - 1);
+        indexesToPreload.append(loadedIndex + 1);
+    } else {
+        for (int i = 1; i <= preloadingDistance; i++) {
+            indexesToPreload.append(loadedIndex + i);
+            indexesToPreload.append(loadedIndex - i);
+        }
+    }
 
     QStringList filesToPreload;
-    for (int i = currentFileDetails.loadedIndexInFolder - preloadingDistance;
-         i <= currentFileDetails.loadedIndexInFolder + preloadingDistance; i++) {
-        int index = i;
-
-        // Don't try to cache the currently loaded image
-        if (index == currentFileDetails.loadedIndexInFolder)
-            continue;
+    for (const int unadjustedIndex : indexesToPreload) {
+        int index = unadjustedIndex;
 
         // keep within index range
-        if (qvGetSettingBool(LoopFoldersEnabled)) {
-            if (index > currentFileDetails.folderFileInfoList.length() - 1)
-                index = index - (currentFileDetails.folderFileInfoList.length());
-            else if (index < 0)
-                index = index + (currentFileDetails.folderFileInfoList.length());
-        }
+        if (qvGetSettingBool(LoopFoldersEnabled))
+            index = (index % fileCount + fileCount) % fileCount;
 
         // if still out of range after looping, just cancel the cache for this index
-        if (index > currentFileDetails.folderFileInfoList.length() - 1 || index < 0
-            || currentFileDetails.folderFileInfoList.isEmpty())
+        if (index < 0 || index > fileCount - 1 || index == loadedIndex)
             continue;
 
         QString filePath = currentFileDetails.folderFileInfoList[index].absoluteFilePath;
@@ -476,7 +507,15 @@ void QVImageCore::requestCachingFile(const QString &filePath, const QColorSpace 
     if (QVImageCore::imageCache.contains(cacheKey) || lastFilesPreloaded.contains(filePath))
         return;
 
-    if (imgFile.size() / 1024 > QVImageCore::imageCache.maxCost() / 2)
+    // Files whose decoded size would take up too much cache space are preloaded as
+    // downscaled previews instead so paging stays fast; the full decode runs once opened.
+    const bool tooLarge = imgFile.size() / 1024 > QVImageCore::imageCache.maxCost() / 2;
+    QSize previewTargetSize;
+    if (tooLarge)
+        previewTargetSize = getPreviewTargetSize(filePath);
+
+    // If the file is too large and cannot be downscaled while decoding, skip it entirely
+    if (tooLarge && !previewTargetSize.isValid())
         return;
 
     preloadFilesInProgress.append(filePath);
@@ -487,6 +526,8 @@ void QVImageCore::requestCachingFile(const QString &filePath, const QColorSpace 
                 const ReadData readData = cacheFutureWatcher->result();
                 if (waitingOnPreloadFile == readData.absoluteFilePath) {
                     loadPixmap(readData);
+                    if (readData.isPreview)
+                        startFullDecode(readData.absoluteFilePath, readData.targetColorSpace);
                     waitingOnPreloadFile = QString();
                 } else {
                     addToCache(std::move(readData));
@@ -496,15 +537,67 @@ void QVImageCore::requestCachingFile(const QString &filePath, const QColorSpace 
             });
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    cacheFutureWatcher->setFuture(
-            QtConcurrent::run(this, &QVImageCore::readFile, filePath, targetColorSpace));
+    cacheFutureWatcher->setFuture(QtConcurrent::run(this, &QVImageCore::readFile, filePath,
+                                                    targetColorSpace, previewTargetSize));
 #else
-    cacheFutureWatcher->setFuture(
-            QtConcurrent::run(&QVImageCore::readFile, this, filePath, targetColorSpace));
+    cacheFutureWatcher->setFuture(QtConcurrent::run(&QVImageCore::readFile, this, filePath,
+                                                    targetColorSpace, previewTargetSize));
 #endif
 }
 
-void QVImageCore::addToCache(const ReadData &&readData)
+QSize QVImageCore::getPreviewTargetSize(const QString &fileName) const
+{
+    QImageReader probe(fileName);
+    const QString format = probe.format();
+    if (format == "svg" || format == "svgz")
+        return QSize();
+    if (!probe.supportsOption(QImageIOHandler::ScaledSize))
+        return QSize();
+
+    const QSize sourceSize = probe.size();
+    if (!sourceSize.isValid())
+        return QSize();
+
+    // Keep some headroom for zooming beyond the fit-to-window size
+    const QSize targetBox(largestDimension * 2, largestDimension * 2);
+    if (sourceSize.width() <= targetBox.width() && sourceSize.height() <= targetBox.height())
+        return QSize();
+
+    return sourceSize.scaled(targetBox, Qt::KeepAspectRatio);
+}
+
+void QVImageCore::startFullDecode(const QString &fileName, const QColorSpace &targetColorSpace)
+{
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    fullLoadFutureWatcher.setFuture(QtConcurrent::run(this, &QVImageCore::readFile, fileName,
+                                                      targetColorSpace, QSize()));
+#else
+    fullLoadFutureWatcher.setFuture(QtConcurrent::run(&QVImageCore::readFile, this, fileName,
+                                                      targetColorSpace, QSize()));
+#endif
+}
+
+void QVImageCore::upgradePixmap(const ReadData &readData)
+{
+    if (readData.isPreview || readData.errorData.hasError)
+        return;
+
+    // Cache even if the file has moved on while decoding
+    addToCache(readData);
+    // Stale or an animated file (which does not use two-tier loading); don't touch the view
+    if (readData.absoluteFilePath != currentFileDetails.fileInfo.absoluteFilePath()
+        || currentFileDetails.isMovieLoaded)
+        return;
+
+    loadedPixmap = QPixmap::fromImage(matchCurrentRotation(readData.image));
+    currentFileDetails.loadedPixmapSize = loadedPixmap.size();
+    if (readData.imageSize.isValid())
+        currentFileDetails.baseImageSize = readData.imageSize;
+
+    emit loadedPixmapUpgraded();
+}
+
+void QVImageCore::addToCache(const ReadData &readData)
 {
     if (readData.image.isNull())
         return;
@@ -717,24 +810,12 @@ void QVImageCore::settingsUpdated()
 {
     auto &settingsManager = qvApp->getSettingsManager();
 
-    // preloading mode
+    // preloading distance
     // Cost is in KiB
-    switch (qvGetSettingInt(PreloadingMode)) {
-    case 0: {
+    if (qvGetSettingInt(PreloadingDistance) == 0)
         QVImageCore::imageCache.setMaxCost(0);
-        break;
-    }
-    case 1: {
-        QVImageCore::imageCache.setMaxCost(256000);
-        break;
-    }
-    case 2: {
-        QVImageCore::imageCache.setMaxCost(2048000);
-        break;
-    }
-    default:
-        Q_ASSERT(false);
-    }
+    else
+        QVImageCore::imageCache.setMaxCost(1024000);
 
     // update folder info to reflect new settings (e.g. sort order)
     updateFolderInfo();

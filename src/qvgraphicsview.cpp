@@ -49,6 +49,8 @@ QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
     connect(&imageCore, &QVImageCore::fileChanged, this, &QVGraphicsView::postLoad);
     connect(&imageCore, &QVImageCore::updateLoadedPixmapItem, this,
             &QVGraphicsView::updateLoadedPixmapItem);
+    connect(&imageCore, &QVImageCore::loadedPixmapUpgraded, this,
+            &QVGraphicsView::upgradeLoadedPixmapItem);
 
     // Should replace the other timer eventually
     expensiveScaleTimerNew = new QTimer(this);
@@ -518,6 +520,43 @@ void QVGraphicsView::updateLoadedPixmapItem()
     emit updatedLoadedPixmapItem();
 }
 
+void QVGraphicsView::upgradeLoadedPixmapItem()
+{
+    if (!getCurrentFileDetails().isPixmapLoaded)
+        return;
+
+    // A preview pixmap was replaced by the full-size decode; keep the user's zoom level
+    // and approximate view position instead of resetting like a new file load would.
+    if (isOriginalSize) {
+        originalSize();
+        return;
+    }
+
+    const qreal previousScale = currentScale;
+    const QRectF previousImageRect = loadedPixmapItem->sceneBoundingRect();
+    const QRectF previousVisible = mapToScene(viewport()->rect()).boundingRect();
+    QPointF centerFraction(0.5, 0.5);
+    if (!previousImageRect.isEmpty()) {
+        centerFraction = QPointF(
+                (previousVisible.center().x() - previousImageRect.left())
+                        / previousImageRect.width(),
+                (previousVisible.center().y() - previousImageRect.top())
+                        / previousImageRect.height());
+        centerFraction.setX(qBound(0.0, centerFraction.x(), 1.0));
+        centerFraction.setY(qBound(0.0, centerFraction.y(), 1.0));
+    }
+
+    updateLoadedPixmapItem();
+
+    if (!qFuzzyCompare(previousScale, 1.0))
+        zoom(previousScale);
+
+    const QRectF newImageRect = loadedPixmapItem->sceneBoundingRect();
+    centerOn(newImageRect.topLeft()
+             + QPointF(centerFraction.x() * newImageRect.width(),
+                       centerFraction.y() * newImageRect.height()));
+}
+
 void QVGraphicsView::resetScale()
 {
     if (!getCurrentFileDetails().isPixmapLoaded)
@@ -632,6 +671,25 @@ void QVGraphicsView::goToFile(const GoToFileMode &mode, int index)
         while (searchDirection == -1 && newIndex > 0
                && !QFile::exists(fileList.value(newIndex).absoluteFilePath))
             newIndex--;
+    }
+
+    // Track browsing direction for directional preloading
+    switch (mode) {
+    case GoToFileMode::constant:
+        imageCore.setPreloadDirection(
+                newIndex > getCurrentFileDetails().loadedIndexInFolder ? 1 : -1);
+        break;
+    case GoToFileMode::next:
+    case GoToFileMode::first:
+        imageCore.setPreloadDirection(1);
+        break;
+    case GoToFileMode::previous:
+    case GoToFileMode::last:
+        imageCore.setPreloadDirection(-1);
+        break;
+    case GoToFileMode::random:
+        imageCore.setPreloadDirection(0);
+        break;
     }
 
     const QString nextImageFilePath = fileList.value(newIndex).absoluteFilePath;

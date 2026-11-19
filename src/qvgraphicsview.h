@@ -107,6 +107,8 @@ private slots:
 
     void updateLoadedPixmapItem();
 
+    void upgradeLoadedPixmapItem();
+
 private:
     void updateFilteringMode();
 

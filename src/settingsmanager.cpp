@@ -47,7 +47,8 @@ static const SettingDefinition settingDefinitions[] = {
     { SettingsManager::Setting::Language, "system", "language" },
     { SettingsManager::Setting::SortMode, 0, "sortmode" },
     { SettingsManager::Setting::SortDescending, false, "sortdescending" },
-    { SettingsManager::Setting::PreloadingMode, 1, "preloadingmode" },
+    { SettingsManager::Setting::PreloadingDistance, 2, "preloadingdistance" },
+    { SettingsManager::Setting::PreloadingDirectional, true, "preloadingdirectional" },
     { SettingsManager::Setting::LoopFoldersEnabled, true, "loopfoldersenabled" },
     { SettingsManager::Setting::SlideshowReversed, false, "slideshowreversed" },
     { SettingsManager::Setting::SlideshowTimer, 5, "slideshowtimer" },
@@ -117,6 +118,19 @@ void SettingsManager::loadSettings()
     QSettings settings;
     settings.beginGroup("options");
     bool changed = false;
+
+    // Migrate the legacy preloadingmode (0=off, 1=adjacent, 2=extended) to the new keys
+    const QVariant legacyPreloadingMode = settings.value("preloadingmode");
+    if (legacyPreloadingMode.isValid()) {
+        bool ok = false;
+        const int mode = legacyPreloadingMode.toInt(&ok);
+        if (ok) {
+            const int migratedDistance = mode == 0 ? 0 : mode == 1 ? 2 : 4;
+            settings.setValue("preloadingdistance", migratedDistance);
+            settings.setValue("preloadingdirectional", true);
+        }
+        settings.remove("preloadingmode");
+    }
 
     // Get the meta enum for Setting
     QMetaEnum metaEnum = QMetaEnum::fromType<Setting>();

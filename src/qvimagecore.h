@@ -79,19 +79,26 @@ public:
         QSize imageSize;
         QColorSpace targetColorSpace;
         ErrorData errorData;
+        // True if this was decoded at a reduced preview size
+        bool isPreview = false;
     };
 
     explicit QVImageCore(QObject *parent = nullptr);
 
     void loadFile(const QString &fileName, bool isReloading = false);
-    ReadData readFile(const QString &fileName, const QColorSpace &targetColorSpace);
+    ReadData readFile(const QString &fileName, const QColorSpace &targetColorSpace,
+                      const QSize &previewTargetSize = QSize());
     void loadPixmap(const ReadData &readData);
     void closeImage();
     QList<CompatibleFile> getCompatibleFiles(const QString &dirPath) const;
     void updateFolderInfo(QString dirPath = QString());
     void requestCaching();
     void requestCachingFile(const QString &filePath, const QColorSpace &targetColorSpace);
-    void addToCache(const ReadData &&readImageAndFileInfo);
+    QSize getPreviewTargetSize(const QString &fileName) const;
+    void startFullDecode(const QString &fileName, const QColorSpace &targetColorSpace);
+    void upgradePixmap(const ReadData &readData);
+    void setPreloadDirection(int direction) { preloadDirection = direction; }
+    void addToCache(const ReadData &readImageAndFileInfo);
     static QString getPixmapCacheKey(const QString &absoluteFilePath, const qint64 &fileSize,
                                      const QColorSpace &targetColorSpace);
     QColorSpace getTargetColorSpace() const;
@@ -124,6 +131,9 @@ signals:
 
     void updateLoadedPixmapItem();
 
+    // Emitted when a background full-size decode replaces a preview pixmap
+    void loadedPixmapUpgraded();
+
     void fileChanged();
 
 protected:
@@ -138,6 +148,7 @@ private:
     int currentRotation;
 
     QFutureWatcher<ReadData> loadFutureWatcher;
+    QFutureWatcher<ReadData> fullLoadFutureWatcher;
 
     int colorSpaceConversion;
 
@@ -149,6 +160,8 @@ private:
     QStringList lastFilesPreloaded;
     QStringList preloadFilesInProgress;
     QString waitingOnPreloadFile;
+    // 1 = browsing forwards, -1 = backwards, 0 = unknown
+    int preloadDirection = 0;
 
     int largestDimension;
 

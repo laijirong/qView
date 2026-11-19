@@ -221,8 +221,11 @@ void QVOptionsDialog::syncSettings(bool defaults, bool makeConnections)
     // sortdescending
     syncRadioButtons({ ui->descendingRadioButton0, ui->descendingRadioButton1 }, "sortdescending",
                      defaults, makeConnections);
-    // preloadingmode
-    syncComboBox(ui->preloadingComboBox, "preloadingmode", defaults, makeConnections);
+    // preloadingdistance
+    syncSpinBox(ui->preloadingSpinBox, "preloadingdistance", defaults, makeConnections);
+    // preloadingdirectional
+    syncCheckbox(ui->preloadingDirectionalCheckbox, "preloadingdirectional", defaults,
+                 makeConnections);
     // loopfolders
     syncCheckbox(ui->loopFoldersCheckbox, "loopfoldersenabled", defaults, makeConnections);
     // slideshowreversed
