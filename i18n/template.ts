@@ -4,242 +4,252 @@
 <context>
     <name>ActionManager</name>
     <message>
-        <location filename="../src/actionmanager.cpp" line="30"/>
+        <location filename="../src/actionmanager.cpp" line="31"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="172"/>
+        <location filename="../src/actionmanager.cpp" line="162"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="201"/>
+        <location filename="../src/actionmanager.cpp" line="191"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="223"/>
+        <location filename="../src/actionmanager.cpp" line="213"/>
         <source>&amp;Go</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="252"/>
+        <location filename="../src/actionmanager.cpp" line="243"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="276"/>
+        <location filename="../src/actionmanager.cpp" line="267"/>
         <source>&amp;Tools</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="298"/>
+        <location filename="../src/actionmanager.cpp" line="289"/>
         <source>&amp;Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="312"/>
+        <location filename="../src/actionmanager.cpp" line="303"/>
         <source>Open &amp;Recent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="322"/>
-        <location filename="../src/actionmanager.cpp" line="478"/>
+        <location filename="../src/actionmanager.cpp" line="310"/>
+        <location filename="../src/actionmanager.cpp" line="457"/>
         <source>Empty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="470"/>
+        <location filename="../src/actionmanager.cpp" line="450"/>
         <source>Open With</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="660"/>
+        <location filename="../src/actionmanager.cpp" line="637"/>
         <source>&amp;Quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="664"/>
+        <location filename="../src/actionmanager.cpp" line="641"/>
         <source>Exit</source>
         <extracomment>The quit action is called &quot;Exit&quot; on windows</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="667"/>
+        <location filename="../src/actionmanager.cpp" line="644"/>
         <source>New Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="670"/>
+        <location filename="../src/actionmanager.cpp" line="647"/>
         <source>&amp;Open...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="673"/>
+        <location filename="../src/actionmanager.cpp" line="652"/>
         <source>Open &amp;URL...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="676"/>
+        <location filename="../src/actionmanager.cpp" line="655"/>
         <source>Re&amp;load File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="680"/>
+        <location filename="../src/actionmanager.cpp" line="659"/>
         <source>Close Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="684"/>
+        <location filename="../src/actionmanager.cpp" line="663"/>
         <source>Close All</source>
         <extracomment>Close all windows, that is</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="687"/>
+        <location filename="../src/actionmanager.cpp" line="667"/>
         <source>Open Containing &amp;Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="690"/>
+        <location filename="../src/actionmanager.cpp" line="670"/>
         <source>Show in E&amp;xplorer</source>
         <extracomment>Open containing folder on windows</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="693"/>
+        <location filename="../src/actionmanager.cpp" line="673"/>
         <source>Show in &amp;Finder</source>
         <extracomment>Open containing folder on macOS</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="698"/>
+        <location filename="../src/actionmanager.cpp" line="679"/>
         <source>Show File &amp;Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="702"/>
+        <location filename="../src/actionmanager.cpp" line="683"/>
         <source>&amp;Move to Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="704"/>
+        <location filename="../src/actionmanager.cpp" line="685"/>
         <source>&amp;Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="709"/>
+        <location filename="../src/actionmanager.cpp" line="691"/>
         <source>Delete Permanently</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="713"/>
+        <location filename="../src/actionmanager.cpp" line="695"/>
         <source>&amp;Restore from Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="715"/>
+        <location filename="../src/actionmanager.cpp" line="697"/>
         <source>&amp;Undo Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="720"/>
+        <location filename="../src/actionmanager.cpp" line="702"/>
         <source>&amp;Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="724"/>
+        <location filename="../src/actionmanager.cpp" line="706"/>
         <source>&amp;Paste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="727"/>
+        <location filename="../src/actionmanager.cpp" line="711"/>
         <source>R&amp;ename...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="731"/>
+        <location filename="../src/actionmanager.cpp" line="715"/>
         <source>Zoom &amp;In</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="735"/>
+        <location filename="../src/actionmanager.cpp" line="719"/>
         <source>Zoom &amp;Out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="739"/>
+        <location filename="../src/actionmanager.cpp" line="723"/>
         <source>Reset &amp;Zoom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="743"/>
+        <location filename="../src/actionmanager.cpp" line="727"/>
         <source>Ori&amp;ginal Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="747"/>
+        <location filename="../src/actionmanager.cpp" line="732"/>
         <source>Rotate &amp;Right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="751"/>
+        <location filename="../src/actionmanager.cpp" line="737"/>
         <source>Rotate &amp;Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="755"/>
+        <location filename="../src/actionmanager.cpp" line="741"/>
         <source>&amp;Mirror</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="759"/>
+        <location filename="../src/actionmanager.cpp" line="745"/>
         <source>&amp;Flip</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="763"/>
+        <location filename="../src/actionmanager.cpp" line="749"/>
+        <source>Hide Title&amp;bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actionmanager.cpp" line="754"/>
         <source>Enter F&amp;ull Screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="767"/>
+        <location filename="../src/actionmanager.cpp" line="759"/>
         <source>&amp;First File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="771"/>
+        <location filename="../src/actionmanager.cpp" line="763"/>
         <source>Previous Fi&amp;le</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="775"/>
+        <location filename="../src/actionmanager.cpp" line="767"/>
         <source>&amp;Next File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="779"/>
+        <location filename="../src/actionmanager.cpp" line="771"/>
         <source>Las&amp;t File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="783"/>
+        <location filename="../src/actionmanager.cpp" line="776"/>
+        <source>Rando&amp;m File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actionmanager.cpp" line="781"/>
         <source>Save Frame &amp;As...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="787"/>
+        <location filename="../src/actionmanager.cpp" line="785"/>
         <source>Pa&amp;use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="791"/>
+        <location filename="../src/actionmanager.cpp" line="789"/>
         <source>&amp;Next Frame</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="795"/>
+        <location filename="../src/actionmanager.cpp" line="794"/>
         <source>&amp;Decrease Speed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -249,68 +259,68 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="803"/>
+        <location filename="../src/actionmanager.cpp" line="804"/>
         <source>&amp;Increase Speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="807"/>
+        <location filename="../src/actionmanager.cpp" line="809"/>
         <source>Start S&amp;lideshow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="812"/>
+        <location filename="../src/actionmanager.cpp" line="815"/>
         <source>&amp;Settings</source>
         <extracomment>This is for the options dialog on windows</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="816"/>
+        <location filename="../src/actionmanager.cpp" line="820"/>
         <source>Preference&amp;s...</source>
         <extracomment>This is for the options dialog on older mac versions</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="818"/>
+        <location filename="../src/actionmanager.cpp" line="822"/>
         <source>Setting&amp;s...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="823"/>
+        <location filename="../src/actionmanager.cpp" line="827"/>
         <source>&amp;About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="826"/>
+        <location filename="../src/actionmanager.cpp" line="830"/>
         <source>&amp;About qView</source>
         <extracomment>This is for the about dialog on mac</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="830"/>
+        <location filename="../src/actionmanager.cpp" line="835"/>
         <source>&amp;Welcome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="834"/>
+        <location filename="../src/actionmanager.cpp" line="839"/>
         <source>Clear &amp;Menu</source>
         <extracomment>This is for clearing the recents menu</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="838"/>
+        <location filename="../src/actionmanager.cpp" line="844"/>
         <source>Other Application...</source>
         <extracomment>Open with other program for unix non-mac</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="841"/>
+        <location filename="../src/actionmanager.cpp" line="847"/>
         <source>Choose another app</source>
         <extracomment>Open with other program for windows</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actionmanager.cpp" line="844"/>
+        <location filename="../src/actionmanager.cpp" line="850"/>
         <source>Other...</source>
         <extracomment>Open with other program for macos</extracomment>
         <translation type="unfinished"></translation>
@@ -319,151 +329,151 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/mainwindow.cpp" line="242"/>
+        <location filename="../src/mainwindow.cpp" line="313"/>
         <source>Exit F&amp;ull Screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="247"/>
+        <location filename="../src/mainwindow.cpp" line="314"/>
         <source>Enter F&amp;ull Screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="658"/>
-        <location filename="../src/mainwindow.cpp" line="685"/>
-        <location filename="../src/mainwindow.cpp" line="708"/>
-        <location filename="../src/mainwindow.cpp" line="785"/>
-        <location filename="../src/mainwindow.cpp" line="865"/>
-        <location filename="../src/mainwindow.cpp" line="922"/>
-        <location filename="../src/mainwindow.cpp" line="930"/>
+        <location filename="../src/mainwindow.cpp" line="682"/>
+        <location filename="../src/mainwindow.cpp" line="706"/>
+        <location filename="../src/mainwindow.cpp" line="729"/>
+        <location filename="../src/mainwindow.cpp" line="807"/>
+        <location filename="../src/mainwindow.cpp" line="883"/>
+        <location filename="../src/mainwindow.cpp" line="936"/>
+        <location filename="../src/mainwindow.cpp" line="945"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="658"/>
+        <location filename="../src/mainwindow.cpp" line="682"/>
         <source>Error: URL is invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="688"/>
         <source>Downloading image...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="688"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="668"/>
-        <location filename="../src/mainwindow.cpp" line="724"/>
+        <location filename="../src/mainwindow.cpp" line="692"/>
+        <location filename="../src/mainwindow.cpp" line="745"/>
         <source>Open URL...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="685"/>
+        <location filename="../src/mainwindow.cpp" line="707"/>
         <source>Error </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="708"/>
+        <location filename="../src/mainwindow.cpp" line="729"/>
         <source>Error: Invalid image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="725"/>
+        <location filename="../src/mainwindow.cpp" line="746"/>
         <source>URL of a supported image file:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="785"/>
+        <location filename="../src/mainwindow.cpp" line="808"/>
         <source>Can&apos;t delete %1:
 No write permission or file is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="792"/>
+        <location filename="../src/mainwindow.cpp" line="814"/>
         <source>Are you sure you want to delete %1 permanently? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="799"/>
+        <location filename="../src/mainwindow.cpp" line="820"/>
         <source>Are you sure you want to move %1 to the Trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="797"/>
+        <location filename="../src/mainwindow.cpp" line="818"/>
         <source>Are you sure you want to move %1 to the Recycle Bin?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="803"/>
+        <location filename="../src/mainwindow.cpp" line="824"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="806"/>
+        <location filename="../src/mainwindow.cpp" line="827"/>
         <source>Do not ask again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="865"/>
+        <location filename="../src/mainwindow.cpp" line="883"/>
         <source>Can&apos;t delete %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="855"/>
-        <location filename="../src/mainwindow.cpp" line="935"/>
+        <location filename="../src/mainwindow.cpp" line="872"/>
+        <location filename="../src/mainwindow.cpp" line="951"/>
         <source>Not Supported</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="310"/>
+        <location filename="../src/mainwindow.cpp" line="296"/>
         <source>Error occurred opening
 %3
 %2 (Error %1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="855"/>
-        <location filename="../src/mainwindow.cpp" line="935"/>
+        <location filename="../src/mainwindow.cpp" line="873"/>
+        <location filename="../src/mainwindow.cpp" line="952"/>
         <source>This program was compiled with an old version of Qt and this feature is not available.
 If you see this message, please report a bug!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="922"/>
+        <location filename="../src/mainwindow.cpp" line="937"/>
         <source>Can&apos;t undo deletion of %1:
 No write permission or file is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="930"/>
+        <location filename="../src/mainwindow.cpp" line="946"/>
         <source>Failed undoing deletion of %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1068"/>
+        <location filename="../src/mainwindow.cpp" line="1087"/>
         <source>Save Frame As...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1097"/>
+        <location filename="../src/mainwindow.cpp" line="1116"/>
         <source>Res&amp;ume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1106"/>
+        <location filename="../src/mainwindow.cpp" line="1122"/>
         <source>Pause</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1129"/>
+        <location filename="../src/mainwindow.cpp" line="1143"/>
         <source>Start S&amp;lideshow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1138"/>
+        <location filename="../src/mainwindow.cpp" line="1149"/>
         <source>Stop S&amp;lideshow</source>
         <translation type="unfinished"></translation>
     </message>
@@ -471,17 +481,17 @@ No write permission or file is read-only.</source>
 <context>
     <name>OpenWith</name>
     <message>
-        <location filename="../src/openwith.cpp" line="163"/>
+        <location filename="../src/openwith.cpp" line="148"/>
         <source>All Applications (*.app)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.cpp" line="175"/>
+        <location filename="../src/openwith.cpp" line="160"/>
         <source>Programs (*.exe *.pif *.com *.bat *.cmd)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.cpp" line="175"/>
+        <location filename="../src/openwith.cpp" line="161"/>
         <source>All Files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -489,12 +499,12 @@ No write permission or file is read-only.</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="18"/>
+        <location filename="../src/main.cpp" line="21"/>
         <source>file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="18"/>
+        <location filename="../src/main.cpp" line="21"/>
         <source>The file to open.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -502,75 +512,77 @@ No write permission or file is read-only.</source>
 <context>
     <name>QVAboutDialog</name>
     <message>
-        <location filename="../src/qvaboutdialog.ui" line="20"/>
-        <source>About qView</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvaboutdialog.cpp" line="44"/>
+        <location filename="../src/qvaboutdialog.cpp" line="42"/>
         <source>version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="47"/>
+        <location filename="../src/qvaboutdialog.cpp" line="45"/>
         <source>Nightly %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="62"/>
+        <location filename="../src/qvaboutdialog.cpp" line="61"/>
         <source>Built with Qt %1 (%2)&lt;br&gt;Source code available under GPLv3 on &lt;a style=&quot;color: #03A9F4; text-decoration:none;&quot; href=&quot;https://github.com/jurplel/qView&quot;&gt;GitHub&lt;/a&gt;&lt;br&gt;Icon glyph created by Guilhem from the Noun Project&lt;br&gt;Copyright © %3 jurplel and qView contributors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="93"/>
+        <location filename="../src/qvaboutdialog.cpp" line="91"/>
         <source>Checking for updates...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="97"/>
+        <location filename="../src/qvaboutdialog.cpp" line="94"/>
         <source>%1 update available</source>
         <extracomment>%1 is a version number e.g. &quot;4.0 update available&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="101"/>
+        <location filename="../src/qvaboutdialog.cpp" line="96"/>
         <source>No updates available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvaboutdialog.cpp" line="105"/>
+        <location filename="../src/qvaboutdialog.cpp" line="98"/>
         <source>Error checking for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvaboutdialog.ui" line="20"/>
+        <source>About qView</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QVApplication</name>
     <message>
-        <location filename="../src/qvapplication.cpp" line="349"/>
+        <location filename="../src/qvapplication.cpp" line="324"/>
         <source>Supported Images</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvapplication.cpp" line="404"/>
+        <location filename="../src/qvapplication.cpp" line="372"/>
         <source>All Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvapplication.cpp" line="115"/>
+        <location filename="../src/qvapplication.cpp" line="112"/>
         <source>Open...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>QVCocoaFunctions</name>
+    <name>QVInfoDialog</name>
     <message>
-        <location filename="../src/qvcocoafunctions.mm" line="217"/>
-        <source> (default)</source>
+        <location filename="../src/qvinfodialog.cpp" line="66"/>
+        <source>%1 (%2 bytes)</source>
         <translation type="unfinished"></translation>
     </message>
-</context>
-<context>
-    <name>QVInfoDialog</name>
+    <message>
+        <location filename="../src/qvinfodialog.cpp" line="70"/>
+        <source>%1 x %2 (%3 MP)</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../src/qvinfodialog.ui" line="20"/>
         <source>File Info</source>
@@ -633,539 +645,590 @@ No write permission or file is read-only.</source>
         <source>Refresh</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/qvinfodialog.cpp" line="62"/>
-        <source>%1 (%2 bytes)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvinfodialog.cpp" line="64"/>
-        <source>%1 x %2 (%3 MP)</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>QVOpenWithDialog</name>
     <message>
-        <location filename="../src/qvopenwithdialog.ui" line="14"/>
-        <source>Choose Application</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/openwith.h" line="67"/>
+        <location filename="../src/openwith.h" line="72"/>
         <source>Development</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="68"/>
+        <location filename="../src/openwith.h" line="73"/>
         <source>Education</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="69"/>
+        <location filename="../src/openwith.h" line="74"/>
         <source>Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="70"/>
+        <location filename="../src/openwith.h" line="75"/>
         <source>Graphics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="71"/>
+        <location filename="../src/openwith.h" line="76"/>
         <source>Internet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="72"/>
+        <location filename="../src/openwith.h" line="77"/>
         <source>Multimedia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="73"/>
+        <location filename="../src/openwith.h" line="78"/>
         <source>Office</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="74"/>
+        <location filename="../src/openwith.h" line="79"/>
         <source>Science</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="75"/>
+        <location filename="../src/openwith.h" line="80"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="76"/>
+        <location filename="../src/openwith.h" line="81"/>
         <source>System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="77"/>
+        <location filename="../src/openwith.h" line="82"/>
         <source>Utilities</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/openwith.h" line="78"/>
+        <location filename="../src/openwith.h" line="83"/>
         <source>Other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvopenwithdialog.ui" line="14"/>
+        <source>Choose Application</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QVOptionsDialog</name>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="33"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="540"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="39"/>
-        <source>Back&amp;ground color:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="56"/>
-        <source>Changes the amount of information displayed in the titlebar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="59"/>
-        <source>Titlebar text:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="66"/>
-        <source>&amp;Basic</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="73"/>
-        <source>&amp;Minimal</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="83"/>
-        <source>&amp;Practical</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="90"/>
-        <source>&amp;Verbose</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="110"/>
-        <location filename="../src/qvoptionsdialog.ui" line="120"/>
-        <source>Control when the window should resize to fit the image&apos;s actual size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="113"/>
-        <source>Window matches image size:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="127"/>
-        <source>Never</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="132"/>
-        <source>When launching</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="137"/>
-        <source>When opening images</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="145"/>
-        <source>Minimum size:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="152"/>
-        <source>Control the minimum size that the window should reach when matching the image&apos;s actual size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="155"/>
-        <location filename="../src/qvoptionsdialog.ui" line="187"/>
-        <source>% of screen size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="174"/>
-        <location filename="../src/qvoptionsdialog.ui" line="184"/>
-        <source>Control the maximum size that the window should reach when matching the image&apos;s actual size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="177"/>
-        <source>Maximum size:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="219"/>
-        <source>Choose whether or not the titlebar should always be dark regardless of your chosen macOS appearance</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="222"/>
-        <source>&amp;Titlebar always dark</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="232"/>
-        <source>Show menubar</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="239"/>
-        <source>Choose whether or not to display the titlebar text while in fullscreen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="242"/>
-        <source>Show titlebar text in fullscreen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="249"/>
-        <source>&amp;Quit on last window closed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="257"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="541"/>
         <source>Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="263"/>
-        <source>Scaling:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="270"/>
-        <source>Turn this off to see individual pixels</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="273"/>
-        <source>&amp;Bilinear filtering</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="283"/>
-        <source>Images appear aliased (having jagged edges) without this, but it is faster</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="286"/>
-        <source>&amp;Image scaling</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="296"/>
-        <source>Choose whether or not the image continues to be scaled when zooming above the window size (can be laggier with large images)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="299"/>
-        <source>&amp;Scaling above window size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="309"/>
-        <location filename="../src/qvoptionsdialog.ui" line="319"/>
-        <source>The amount to zoom every scroll wheel click</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="312"/>
-        <source>Zoom amount:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="341"/>
-        <source>Choose whether scrolling zooms or moves the image (alternative can be accessed at any time by holding ctrl/cmd)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="344"/>
-        <source>Scrolling &amp;zooms</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="367"/>
-        <source>Stop the image from going past its actual size when resizing the window - you can still zoom past it though</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="370"/>
-        <source>Image resizes &amp;past actual size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="386"/>
-        <location filename="../src/qvoptionsdialog.ui" line="408"/>
-        <source>Ignores select sides of an image when fitting to window (some sides will extend beyond the window boundaries)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="390"/>
-        <source>Fit whole image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="395"/>
-        <source>Fit height</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="400"/>
-        <source>Fit width</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="411"/>
-        <source>On window resize:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="431"/>
-        <source>Choose whether or not zooming in and out above 100% zoom will zoom towards the cursor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="434"/>
-        <source>Zoom &amp;towards cursor</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="457"/>
-        <source>Color space conversion:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="476"/>
-        <source>Auto-detect</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="481"/>
-        <source>sRGB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="486"/>
-        <source>Display P3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="495"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="542"/>
         <source>Miscellaneous</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="511"/>
-        <source>Sort files by:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="519"/>
-        <source>Name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="534"/>
-        <source>Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="539"/>
-        <source>Type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="544"/>
-        <source>Random</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="552"/>
-        <source>A&amp;scending</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="562"/>
-        <source>D&amp;escending</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="582"/>
-        <location filename="../src/qvoptionsdialog.ui" line="592"/>
-        <source>Controls the amount of images preloaded</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="585"/>
-        <source>Preloading:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="471"/>
-        <location filename="../src/qvoptionsdialog.ui" line="599"/>
-        <source>Disabled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="17"/>
+        <location filename="../src/qvoptionsdialog.ui" line="23"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="524"/>
-        <source>Date Modified</source>
+        <location filename="../src/qvoptionsdialog.ui" line="108"/>
+        <source>Back&amp;ground color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="529"/>
-        <source>Date Created</source>
+        <location filename="../src/qvoptionsdialog.ui" line="125"/>
+        <location filename="../src/qvoptionsdialog.ui" line="153"/>
+        <location filename="../src/qvoptionsdialog.ui" line="163"/>
+        <location filename="../src/qvoptionsdialog.ui" line="173"/>
+        <location filename="../src/qvoptionsdialog.ui" line="183"/>
+        <location filename="../src/qvoptionsdialog.ui" line="193"/>
+        <location filename="../src/qvoptionsdialog.ui" line="203"/>
+        <source>Changes the amount of information displayed in the titlebar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="128"/>
+        <source>Titlebar text:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="156"/>
+        <source>&amp;Index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="166"/>
+        <source>&amp;File name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="176"/>
+        <source>&amp;Dimensions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="186"/>
+        <source>File si&amp;ze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="196"/>
+        <source>Aspect &amp;ratio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="206"/>
+        <source>&amp;qView suffix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="229"/>
+        <location filename="../src/qvoptionsdialog.ui" line="239"/>
+        <source>Control when the window should resize to fit the image&apos;s actual size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="232"/>
+        <source>Window matches image size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="246"/>
+        <source>Never</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="251"/>
+        <source>When launching</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="256"/>
+        <source>When opening images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="264"/>
+        <source>Minimum size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="271"/>
+        <source>Control the minimum size that the window should reach when matching the image&apos;s actual size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="274"/>
+        <location filename="../src/qvoptionsdialog.ui" line="306"/>
+        <source>% of screen size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="293"/>
+        <location filename="../src/qvoptionsdialog.ui" line="303"/>
+        <source>Control the maximum size that the window should reach when matching the image&apos;s actual size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="296"/>
+        <source>Maximum size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="338"/>
+        <source>Show menubar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="348"/>
+        <source>Hide titlebar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="355"/>
+        <source>Choose whether or not the titlebar should always be dark regardless of your chosen macOS appearance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="358"/>
+        <source>Force dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="368"/>
+        <source>Choose whether or not to display the titlebar text while in fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="371"/>
+        <source>Show titlebar text in fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="378"/>
+        <source>&amp;Quit on last window closed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="385"/>
+        <source>Enable %1 + drag to move the window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="388"/>
+        <source>%1 + drag to move window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="442"/>
+        <source>Scaling:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="449"/>
+        <source>Turn this off to see individual pixels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="452"/>
+        <source>&amp;Bilinear filtering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="462"/>
+        <source>Images appear aliased (having jagged edges) without this, but it is faster</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="465"/>
+        <source>&amp;Image scaling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="475"/>
+        <source>Choose whether or not the image continues to be scaled when zooming above the window size (can be laggier with large images)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="478"/>
+        <source>&amp;Scaling above window size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="501"/>
+        <location filename="../src/qvoptionsdialog.ui" line="511"/>
+        <source>The amount to zoom every scroll wheel click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="504"/>
+        <source>Zoom amount:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="533"/>
+        <source>When enabled, the scrolling action zooms the image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="536"/>
+        <source>Scrolling behavior:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="543"/>
+        <location filename="../src/qvoptionsdialog.ui" line="555"/>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="550"/>
+        <source>Zoom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="560"/>
+        <source>Scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="568"/>
+        <source>Choose whether or not zooming in and out above 100% zoom will zoom towards the cursor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="571"/>
+        <source>Zoom &amp;towards cursor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="581"/>
+        <source>Use hardware fractional scroll wheel steps when zooming, or always zoom with distinct steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="584"/>
+        <source>Fractional zooming</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/qvoptionsdialog.ui" line="604"/>
-        <source>Adjacent</source>
+        <location filename="../src/qvoptionsdialog.ui" line="620"/>
+        <source>Ignores select sides of an image when fitting to window (some sides will extend beyond the window boundaries)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="609"/>
-        <source>Extended</source>
+        <location filename="../src/qvoptionsdialog.ui" line="607"/>
+        <source>On window resize:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="617"/>
+        <location filename="../src/qvoptionsdialog.ui" line="624"/>
+        <source>Fit whole image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="629"/>
+        <source>Fit height</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="634"/>
+        <source>Fit width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="642"/>
+        <source>Stop the image from going past its actual size when resizing the window - you can still zoom past it though</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="645"/>
+        <source>Image resizes &amp;past actual size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="668"/>
+        <source>Color space conversion:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="682"/>
+        <location filename="../src/qvoptionsdialog.ui" line="861"/>
+        <source>Disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="687"/>
+        <source>Auto-detect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="692"/>
+        <source>sRGB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="697"/>
+        <source>Display P3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="749"/>
+        <source>Language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="759"/>
+        <source>Sort files by:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="767"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="772"/>
+        <source>Date Modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="777"/>
+        <source>Date Created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="782"/>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="787"/>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="792"/>
+        <source>Random</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="800"/>
+        <source>A&amp;scending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="810"/>
+        <source>D&amp;escending</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="830"/>
+        <source>Controls the amount of images preloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="833"/>
+        <source>Preloading:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="858"/>
+        <source>Controls the amount of images preloaded when browsing through a folder; 0 disables preloading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="874"/>
+        <source>When enabled, only images in the browsing direction are preloaded; otherwise images on both sides are preloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="877"/>
+        <source>Only preload in the browsing &amp;direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="890"/>
         <source>Controls whether or not qView should go back to the first item after reaching the end of a folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="620"/>
+        <location filename="../src/qvoptionsdialog.ui" line="893"/>
         <source>&amp;Loop through folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="643"/>
+        <location filename="../src/qvoptionsdialog.ui" line="916"/>
         <source>Slideshow direction:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="651"/>
+        <location filename="../src/qvoptionsdialog.ui" line="924"/>
         <source>Forward</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="656"/>
+        <location filename="../src/qvoptionsdialog.ui" line="929"/>
         <source>Backward</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="664"/>
+        <location filename="../src/qvoptionsdialog.ui" line="937"/>
         <source>Slideshow timer:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="671"/>
+        <location filename="../src/qvoptionsdialog.ui" line="944"/>
         <source> sec</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="703"/>
+        <location filename="../src/qvoptionsdialog.ui" line="976"/>
+        <source>After deletion:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="987"/>
+        <source>Move Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="992"/>
+        <source>Do Nothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="997"/>
+        <source>Move Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="1005"/>
+        <source>&amp;Ask before deleting files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.ui" line="1025"/>
         <source>Detect supported files in folder even if extension isn&apos;t recognized (may be slow with larger/network folders)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="706"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1028"/>
         <source>Allow &amp;MIME content detection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="713"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1035"/>
         <source>Save &amp;recent files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="720"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1042"/>
         <source>&amp;Update notifications on startup</source>
         <extracomment>The notifications are for new qView releases</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="501"/>
-        <source>Language:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="727"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1049"/>
         <source>Skip hidden files when browsing to the next/previous file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="730"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1052"/>
         <source>Skip hidden files</source>
         <extracomment>Don&apos;t view files with &apos;hidden&apos; attribute</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.ui" line="741"/>
-        <source>Move Back</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="746"/>
-        <source>Do Nothing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="751"/>
-        <source>Move Forward</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="759"/>
-        <source>After deletion:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="766"/>
-        <source>&amp;Ask before deleting files</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="787"/>
-        <location filename="../src/qvoptionsdialog.ui" line="835"/>
-        <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvoptionsdialog.ui" line="830"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1113"/>
         <source>Action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.cpp" line="459"/>
+        <location filename="../src/qvoptionsdialog.ui" line="1118"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="543"/>
+        <source>Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvoptionsdialog.cpp" line="552"/>
         <source>System Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.cpp" line="483"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="574"/>
         <source>Restart Required</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvoptionsdialog.cpp" line="483"/>
+        <location filename="../src/qvoptionsdialog.cpp" line="575"/>
         <source>You must restart qView to change the language.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1173,29 +1236,29 @@ No write permission or file is read-only.</source>
 <context>
     <name>QVRenameDialog</name>
     <message>
-        <location filename="../src/qvrenamedialog.cpp" line="14"/>
+        <location filename="../src/qvrenamedialog.cpp" line="13"/>
         <source>Rename...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvrenamedialog.cpp" line="15"/>
+        <location filename="../src/qvrenamedialog.cpp" line="14"/>
         <source>File name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvrenamedialog.cpp" line="26"/>
-        <location filename="../src/qvrenamedialog.cpp" line="45"/>
+        <location filename="../src/qvrenamedialog.cpp" line="24"/>
+        <location filename="../src/qvrenamedialog.cpp" line="42"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvrenamedialog.cpp" line="26"/>
+        <location filename="../src/qvrenamedialog.cpp" line="25"/>
         <source>Could not rename %1:
 No write permission or file is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvrenamedialog.cpp" line="45"/>
+        <location filename="../src/qvrenamedialog.cpp" line="43"/>
         <source>Could not rename %1:
 (Check that all characters are valid)</source>
         <translation type="unfinished"></translation>
@@ -1204,23 +1267,33 @@ No write permission or file is read-only.</source>
 <context>
     <name>QVShortcutDialog</name>
     <message>
-        <location filename="../src/qvshortcutdialog.ui" line="14"/>
-        <source>Modify Shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvshortcutdialog.cpp" line="57"/>
+        <location filename="../src/qvshortcutdialog.cpp" line="54"/>
         <source>Shortcut Already Used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/qvshortcutdialog.cpp" line="57"/>
+        <location filename="../src/qvshortcutdialog.cpp" line="55"/>
         <source>&quot;%1&quot; is already bound to &quot;%2&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvshortcutdialog.ui" line="14"/>
+        <source>Modify Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QVWelcomeDialog</name>
+    <message>
+        <location filename="../src/qvwelcomedialog.cpp" line="40"/>
+        <source>Thank you for downloading qView.&lt;br&gt;Here&apos;s a few tips to get you started:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/qvwelcomedialog.cpp" line="47"/>
+        <source>&lt;ul&gt;&lt;li&gt;Right click to access the main menu&lt;/li&gt;&lt;li&gt;Drag the image to reposition it&lt;/li&gt;&lt;li&gt;Scroll to zoom in and out&lt;/li&gt;&lt;li&gt;Use arrow keys to switch files&lt;/li&gt;&lt;/ul&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <location filename="../src/qvwelcomedialog.ui" line="14"/>
         <location filename="../src/qvwelcomedialog.ui" line="155"/>
@@ -1232,226 +1305,216 @@ No write permission or file is read-only.</source>
         <source>&amp;Enable update notifications on startup</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/qvwelcomedialog.cpp" line="42"/>
-        <source>Thank you for downloading qView.&lt;br&gt;Here&apos;s a few tips to get you started:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/qvwelcomedialog.cpp" line="49"/>
-        <source>&lt;ul&gt;&lt;li&gt;Right click to access the main menu&lt;/li&gt;&lt;li&gt;Drag the image to reposition it&lt;/li&gt;&lt;li&gt;Scroll to zoom in and out&lt;/li&gt;&lt;li&gt;Use arrow keys to switch files&lt;/li&gt;&lt;/ul&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>ShortcutManager</name>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="45"/>
+        <location filename="../src/shortcutmanager.cpp" line="43"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="46"/>
+        <location filename="../src/shortcutmanager.cpp" line="44"/>
         <source>Open URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="47"/>
+        <location filename="../src/shortcutmanager.cpp" line="48"/>
         <source>Reload File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="48"/>
+        <location filename="../src/shortcutmanager.cpp" line="52"/>
         <source>Open Containing Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="51"/>
+        <location filename="../src/shortcutmanager.cpp" line="55"/>
         <source>Show in Explorer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="53"/>
+        <location filename="../src/shortcutmanager.cpp" line="57"/>
         <source>Show in Finder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="55"/>
+        <location filename="../src/shortcutmanager.cpp" line="59"/>
         <source>Show File Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="56"/>
+        <location filename="../src/shortcutmanager.cpp" line="64"/>
         <source>Restore from Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="58"/>
+        <location filename="../src/shortcutmanager.cpp" line="66"/>
         <source>Undo Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="60"/>
+        <location filename="../src/shortcutmanager.cpp" line="68"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="61"/>
+        <location filename="../src/shortcutmanager.cpp" line="70"/>
         <source>Paste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="62"/>
+        <location filename="../src/shortcutmanager.cpp" line="72"/>
         <source>Rename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="69"/>
+        <location filename="../src/shortcutmanager.cpp" line="82"/>
         <source>Move to Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="73"/>
+        <location filename="../src/shortcutmanager.cpp" line="87"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="75"/>
+        <location filename="../src/shortcutmanager.cpp" line="89"/>
         <source>Delete Permanently</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="80"/>
+        <location filename="../src/shortcutmanager.cpp" line="98"/>
         <source>First File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="81"/>
+        <location filename="../src/shortcutmanager.cpp" line="102"/>
         <source>Previous File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="82"/>
+        <location filename="../src/shortcutmanager.cpp" line="106"/>
         <source>Next File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="83"/>
+        <location filename="../src/shortcutmanager.cpp" line="111"/>
         <source>Last File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="84"/>
-        <source>Zoom In</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="89"/>
-        <source>Zoom Out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="90"/>
-        <source>Reset Zoom</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="91"/>
-        <source>Original Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="92"/>
-        <source>Rotate Right</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="93"/>
-        <source>Rotate Left</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="94"/>
-        <source>Mirror</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="95"/>
-        <source>Flip</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="96"/>
-        <source>Full Screen</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="108"/>
-        <source>Save Frame As</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="109"/>
-        <source>Pause</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="110"/>
-        <source>Next Frame</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="111"/>
-        <source>Decrease Speed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/shortcutmanager.cpp" line="112"/>
-        <source>Reset Speed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="113"/>
-        <source>Increase Speed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="114"/>
-        <source>Toggle Slideshow</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="115"/>
-        <source>Settings</source>
+        <source>Random File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/shortcutmanager.cpp" line="117"/>
-        <source>Preferences</source>
+        <source>Zoom In</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="121"/>
-        <source>New Window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="122"/>
-        <source>Close Window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/shortcutmanager.cpp" line="123"/>
-        <source>Close All</source>
+        <location filename="../src/shortcutmanager.cpp" line="124"/>
+        <source>Zoom Out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/shortcutmanager.cpp" line="125"/>
+        <source>Reset Zoom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="129"/>
+        <source>Original Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="133"/>
+        <source>Rotate Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="137"/>
+        <source>Rotate Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="142"/>
+        <source>Mirror</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="144"/>
+        <source>Flip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="157"/>
+        <source>Save Frame As</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="162"/>
+        <source>Pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="164"/>
+        <source>Next Frame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="165"/>
+        <source>Decrease Speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="169"/>
+        <source>Reset Speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="173"/>
+        <source>Increase Speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="177"/>
+        <source>Toggle Slideshow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="179"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="182"/>
+        <source>Preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="187"/>
+        <source>New Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="188"/>
+        <source>Close Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="192"/>
+        <source>Close All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/shortcutmanager.cpp" line="197"/>
         <source>Quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutmanager.cpp" line="130"/>
+        <location filename="../src/shortcutmanager.cpp" line="202"/>
         <source>Exit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1459,32 +1522,32 @@ No write permission or file is read-only.</source>
 <context>
     <name>UpdateChecker</name>
     <message>
-        <location filename="../src/updatechecker.cpp" line="94"/>
+        <location filename="../src/updatechecker.cpp" line="95"/>
         <source>Download</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/updatechecker.cpp" line="97"/>
+        <location filename="../src/updatechecker.cpp" line="98"/>
         <source>qView Update Available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/updatechecker.cpp" line="98"/>
+        <location filename="../src/updatechecker.cpp" line="100"/>
         <source>qView %1 is available to download.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/updatechecker.cpp" line="102"/>
+        <location filename="../src/updatechecker.cpp" line="104"/>
         <source>&amp;Disable Update Checking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/updatechecker.cpp" line="112"/>
+        <location filename="../src/updatechecker.cpp" line="113"/>
         <source>qView Update Checking Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/updatechecker.cpp" line="112"/>
+        <location filename="../src/updatechecker.cpp" line="114"/>
         <source>Update notifications on startup have been disabled.
 You can reenable them in the options dialog.</source>
         <translation type="unfinished"></translation>

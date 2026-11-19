@@ -485,35 +485,57 @@ void MainWindow::refreshProperties()
                   getCurrentFileDetails().baseImageSize.height(), value4);
 }
 
+// Formats the aspect ratio as "3:2" when the reduced ratio is small enough,
+// falling back to a decimal form like "1.78:1" otherwise
+static QString aspectRatioText(const QSize &size)
+{
+    if (size.isEmpty() || size.width() <= 0 || size.height() <= 0)
+        return QString();
+
+    int divisor = size.width();
+    int remainder = size.height();
+    while (divisor != remainder) {
+        if (divisor > remainder)
+            divisor -= remainder;
+        else
+            remainder -= divisor;
+    }
+    const int reducedWidth = size.width() / divisor;
+    const int reducedHeight = size.height() / divisor;
+    if (reducedWidth <= 50 && reducedHeight <= 50)
+        return QString::number(reducedWidth) + ":" + QString::number(reducedHeight);
+
+    return QString::number(double(size.width()) / size.height(), 'f', 2) + ":1";
+}
+
 void MainWindow::updateWindowTitle()
 {
     QString newString = "qView";
     if (getCurrentFileDetails().fileInfo.isFile()) {
-        switch (qvApp->getSettingsManager().getInt(SettingsManager::Setting::TitleBarMode)) {
-        case 1: {
-            newString = getCurrentFileDetails().fileInfo.fileName();
-            break;
+        const int components = qvApp->getSettingsManager().getInt(
+                SettingsManager::Setting::TitleBarComponents);
+        const auto &fileDetails = getCurrentFileDetails();
+
+        QStringList parts;
+        if (components & SettingsManager::TitleBarIndex)
+            parts.append(QString::number(fileDetails.loadedIndexInFolder + 1) + "/"
+                         + QString::number(fileDetails.folderFileInfoList.count()));
+        if (components & SettingsManager::TitleBarFileName)
+            parts.append(fileDetails.fileInfo.fileName());
+        if (!fileDetails.errorData.hasError) {
+            if (components & SettingsManager::TitleBarDimensions)
+                parts.append(QString::number(fileDetails.baseImageSize.width()) + "x"
+                             + QString::number(fileDetails.baseImageSize.height()));
+            if (components & SettingsManager::TitleBarFileSize)
+                parts.append(QVInfoDialog::formatBytes(fileDetails.fileInfo.size()));
+            if (components & SettingsManager::TitleBarAspectRatio)
+                parts.append(aspectRatioText(fileDetails.baseImageSize));
         }
-        case 2: {
-            newString = QString::number(getCurrentFileDetails().loadedIndexInFolder + 1);
-            newString += "/" + QString::number(getCurrentFileDetails().folderFileInfoList.count());
-            newString += " - " + getCurrentFileDetails().fileInfo.fileName();
-            break;
-        }
-        case 3: {
-            newString = QString::number(getCurrentFileDetails().loadedIndexInFolder + 1);
-            newString += "/" + QString::number(getCurrentFileDetails().folderFileInfoList.count());
-            newString += " - " + getCurrentFileDetails().fileInfo.fileName();
-            if (!getCurrentFileDetails().errorData.hasError) {
-                newString += " - " + QString::number(getCurrentFileDetails().baseImageSize.width());
-                newString += "x" + QString::number(getCurrentFileDetails().baseImageSize.height());
-                newString +=
-                        " - " + QVInfoDialog::formatBytes(getCurrentFileDetails().fileInfo.size());
-            }
-            newString += " - qView";
-            break;
-        }
-        }
+        if (components & SettingsManager::TitleBarApplicationName)
+            parts.append("qView");
+
+        if (!parts.isEmpty())
+            newString = parts.join(" - ");
     }
 
     setWindowTitle(newString);

@@ -22,7 +22,7 @@ static const SettingDefinition settingDefinitions[] = {
     // Window settings
     { SettingsManager::Setting::BgColorEnabled, true, "bgcolorenabled" },
     { SettingsManager::Setting::BgColor, "#212121", "bgcolor" },
-    { SettingsManager::Setting::TitleBarMode, 1, "titlebarmode" },
+    { SettingsManager::Setting::TitleBarComponents, 63, "titlebarcomponents" },
     { SettingsManager::Setting::WindowResizeMode, 1, "windowresizemode" },
     { SettingsManager::Setting::MinWindowResizedPercentage, 20, "minwindowresizedpercentage" },
     { SettingsManager::Setting::MaxWindowResizedPercentage, 70, "maxwindowresizedpercentage" },
@@ -130,6 +130,37 @@ void SettingsManager::loadSettings()
             settings.setValue("preloadingdirectional", true);
         }
         settings.remove("preloadingmode");
+    }
+
+    // Migrate the legacy titlebarmode (0=basic, 1=minimal, 2=practical, 3=verbose)
+    // to the titlebarcomponents bitmask
+    const QVariant legacyTitleBarMode = settings.value("titlebarmode");
+    if (legacyTitleBarMode.isValid()) {
+        bool ok = false;
+        switch (legacyTitleBarMode.toInt(&ok)) {
+        case 0:
+            settings.setValue("titlebarcomponents",
+                              TitleBarApplicationName);
+            break;
+        case 1:
+            settings.setValue("titlebarcomponents", TitleBarFileName);
+            break;
+        case 2:
+            settings.setValue("titlebarcomponents", TitleBarIndex
+                                                            | TitleBarFileName);
+            break;
+        case 3:
+            settings.setValue("titlebarcomponents", TitleBarIndex
+                                                            | TitleBarFileName
+                                                            | TitleBarDimensions
+                                                            | TitleBarFileSize
+                                                            | TitleBarApplicationName);
+            break;
+        default:
+            break;
+        }
+        if (ok)
+            settings.remove("titlebarmode");
     }
 
     // Get the meta enum for Setting

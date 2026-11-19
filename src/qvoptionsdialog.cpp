@@ -167,10 +167,41 @@ void QVOptionsDialog::syncSettings(bool defaults, bool makeConnections)
     transientSettings.insert("bgcolor", ui->bgColorButton->text());
     updateBgColorButton();
     connect(ui->bgColorButton, &QPushButton::clicked, this, &QVOptionsDialog::bgColorButtonClicked);
-    // titlebarmode
-    syncRadioButtons({ ui->titlebarRadioButton0, ui->titlebarRadioButton1, ui->titlebarRadioButton2,
-                       ui->titlebarRadioButton3 },
-                     "titlebarmode", defaults, makeConnections);
+    // titlebarcomponents
+    {
+        const int titlebarComponents =
+                settingsManager.getInt("titlebarcomponents", defaults);
+        const auto checkboxes = {
+            ui->titlebarIndexCheckbox, ui->titlebarFileNameCheckbox,
+            ui->titlebarDimensionsCheckbox, ui->titlebarFileSizeCheckbox,
+            ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox
+        };
+        int bit = SettingsManager::TitleBarIndex;
+        for (auto *checkbox : checkboxes) {
+            checkbox->setChecked(titlebarComponents & bit);
+            bit *= 2;
+        }
+        transientSettings.insert("titlebarcomponents", titlebarComponents);
+        if (makeConnections) {
+            const auto updateTitlebarComponents = [this]() {
+                int components = 0;
+                const auto currentBoxes = {
+                    ui->titlebarIndexCheckbox, ui->titlebarFileNameCheckbox,
+                    ui->titlebarDimensionsCheckbox, ui->titlebarFileSizeCheckbox,
+                    ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox
+                };
+                int currentBit = SettingsManager::TitleBarIndex;
+                for (auto *checkbox : currentBoxes) {
+                    if (checkbox->isChecked())
+                        components |= currentBit;
+                    currentBit *= 2;
+                }
+                modifySetting("titlebarcomponents", components);
+            };
+            for (auto *checkbox : checkboxes)
+                connect(checkbox, &QCheckBox::stateChanged, this, updateTitlebarComponents);
+        }
+    }
     // windowresizemode
     syncComboBox(ui->windowResizeComboBox, "windowresizemode", defaults, makeConnections);
     windowResizeComboBoxCurrentIndexChanged(ui->windowResizeComboBox->currentIndex());

@@ -14,11 +14,20 @@ class SettingsManager : public QObject
 {
     Q_OBJECT
 public:
+    enum TitleBarComponent {
+        TitleBarIndex = 1,
+        TitleBarFileName = 2,
+        TitleBarDimensions = 4,
+        TitleBarFileSize = 8,
+        TitleBarAspectRatio = 16,
+        TitleBarApplicationName = 32
+    };
+
     enum class Setting {
         // Window settings
         BgColorEnabled = 0,
         BgColor,
-        TitleBarMode,
+        TitleBarComponents,
         WindowResizeMode,
         MinWindowResizedPercentage,
         MaxWindowResizedPercentage,
