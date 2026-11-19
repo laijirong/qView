@@ -449,6 +449,8 @@ void QVGraphicsView::zoom(qreal scaleFactor, const QPoint &pos)
     if (qvGetSettingBool(ScalingEnabled) && !isOriginalSize) {
         expensiveScaleTimerNew->start();
     }
+
+    emit zoomChanged();
 }
 
 void QVGraphicsView::scaleExpensively()
@@ -536,6 +538,8 @@ void QVGraphicsView::makeUnscaled()
     // Reset transformation
     zoomBasis = transform();
     zoomBasisScaleFactor = 1.0;
+
+    emit zoomChanged();
 }
 
 void QVGraphicsView::updateFilteringMode()
@@ -636,6 +640,50 @@ void QVGraphicsView::originalSize()
     absoluteTransform = transform();
 
     isOriginalSize = true;
+
+    emit zoomChanged();
+}
+
+qreal QVGraphicsView::getCurrentZoomFactor() const
+{
+    if (!getCurrentFileDetails().isPixmapLoaded)
+        return 0.0;
+
+    // absoluteTransform maps the displayed pixmap to fit and accumulates all zoom
+    qreal factor = absoluteTransform.m11();
+
+    // The displayed pixmap can be a smaller preview or GPU-capped copy; scale the
+    // factor so it stays relative to the original image's pixels
+    const QPixmap &displayPixmap = getDisplayPixmap();
+    const QSize baseImageSize = getCurrentFileDetails().baseImageSize;
+    if (!displayPixmap.isNull() && baseImageSize.isValid() && displayPixmap.width() > 0)
+        factor *= qreal(displayPixmap.width()) / baseImageSize.width();
+
+    return factor;
+}
+
+int QVGraphicsView::getCurrentZoomPercent() const
+{
+    return qRound(getCurrentZoomFactor() * 100.0);
+}
+
+void QVGraphicsView::zoomTo(qreal factor)
+{
+    const qreal currentFactor = getCurrentZoomFactor();
+    if (currentFactor <= 0.0 || qFuzzyCompare(currentFactor, factor))
+        return;
+
+    zoom(factor / currentFactor);
+}
+
+void QVGraphicsView::zoomToActualSize()
+{
+    zoomTo(1.0);
+}
+
+void QVGraphicsView::zoomTo200Percent()
+{
+    zoomTo(2.0);
 }
 
 void QVGraphicsView::goToFile(const GoToFileMode &mode, int index)
@@ -845,6 +893,8 @@ void QVGraphicsView::fitInViewMarginless(const QRectF &rect)
     currentScale = 1.0;
     updateFilteringMode();
     zoomBasisScaleFactor = 1.0;
+
+    emit zoomChanged();
 }
 
 void QVGraphicsView::fitInViewMarginless(const QGraphicsItem *item)

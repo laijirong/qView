@@ -61,6 +61,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(graphicsView, &QVGraphicsView::updatedLoadedPixmapItem, this,
             &MainWindow::setWindowSize);
     connect(graphicsView, &QVGraphicsView::cancelSlideshow, this, &MainWindow::cancelSlideshow);
+    // Keep the zoom percentage in the titlebar up to date while zooming
+    connect(graphicsView, &QVGraphicsView::zoomChanged, this, &MainWindow::updateWindowTitle);
 
     // Initialize escape shortcut
     escShortcut = new QShortcut(Qt::Key_Escape, this);
@@ -530,6 +532,8 @@ void MainWindow::updateWindowTitle()
                 parts.append(QVInfoDialog::formatBytes(fileDetails.fileInfo.size()));
             if (components & SettingsManager::TitleBarAspectRatio)
                 parts.append(aspectRatioText(fileDetails.baseImageSize));
+            if (components & SettingsManager::TitleBarZoom)
+                parts.append(QString::number(graphicsView->getCurrentZoomPercent()) + "%");
         }
         if (components & SettingsManager::TitleBarApplicationName)
             parts.append("qView");
@@ -1023,6 +1027,16 @@ void MainWindow::resetZoom()
 void MainWindow::originalSize()
 {
     graphicsView->originalSize();
+}
+
+void MainWindow::zoomToActualSize()
+{
+    graphicsView->zoomToActualSize();
+}
+
+void MainWindow::zoomTo200Percent()
+{
+    graphicsView->zoomTo200Percent();
 }
 
 void MainWindow::rotateRight()

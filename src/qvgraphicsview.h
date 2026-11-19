@@ -34,6 +34,15 @@ public:
 
     void zoom(qreal scaleFactor, const QPoint &pos = QPoint(-1, -1));
 
+    // Zooms so the original image is displayed at the given factor (1.0 = 100%)
+    void zoomTo(qreal factor);
+    void zoomToActualSize();
+    void zoomTo200Percent();
+
+    // Current display scale relative to the original image's pixels (1.0 = 100%)
+    qreal getCurrentZoomFactor() const;
+    int getCurrentZoomPercent() const;
+
     void scaleExpensively();
     void makeUnscaled();
 
@@ -64,6 +73,9 @@ signals:
     void fileChanged();
 
     void updatedLoadedPixmapItem();
+
+    // Emitted whenever the view scale changes
+    void zoomChanged();
 
 protected:
     void wheelEvent(QWheelEvent *event) override;

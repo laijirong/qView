@@ -83,6 +83,10 @@ public:
 
     void originalSize();
 
+    void zoomToActualSize();
+
+    void zoomTo200Percent();
+
     void rotateRight();
 
     void rotateLeft();

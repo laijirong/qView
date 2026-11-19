@@ -174,7 +174,8 @@ void QVOptionsDialog::syncSettings(bool defaults, bool makeConnections)
         const auto checkboxes = {
             ui->titlebarIndexCheckbox, ui->titlebarFileNameCheckbox,
             ui->titlebarDimensionsCheckbox, ui->titlebarFileSizeCheckbox,
-            ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox
+            ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox,
+            ui->titlebarZoomCheckbox
         };
         int bit = SettingsManager::TitleBarIndex;
         for (auto *checkbox : checkboxes) {
@@ -188,7 +189,8 @@ void QVOptionsDialog::syncSettings(bool defaults, bool makeConnections)
                 const auto currentBoxes = {
                     ui->titlebarIndexCheckbox, ui->titlebarFileNameCheckbox,
                     ui->titlebarDimensionsCheckbox, ui->titlebarFileSizeCheckbox,
-                    ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox
+                    ui->titlebarAspectRatioCheckbox, ui->titlebarApplicationNameCheckbox,
+                    ui->titlebarZoomCheckbox
                 };
                 int currentBit = SettingsManager::TitleBarIndex;
                 for (auto *checkbox : currentBoxes) {

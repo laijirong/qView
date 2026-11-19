@@ -130,6 +130,18 @@ void ShortcutManager::initializeShortcutsList()
                            "originalsize",
                            QStringList(QKeySequence(Qt::Key_O).toString()),
                            {} });
+    shortcutsList.append({ tr("Zoom to 100%"),
+                           "zoomtoactualsize",
+                           QStringList(QKeySequence(Qt::Key_1).toString()),
+                           {} });
+    shortcutsList.append({ tr("Zoom to 200%"),
+                           "zoomto200",
+                           QStringList(QKeySequence(Qt::Key_2).toString()),
+                           {} });
+    shortcutsList.append({ tr("Fit to Window"),
+                           "fittowindow",
+                           QStringList(QKeySequence(Qt::Key_0).toString()),
+                           {} });
     shortcutsList.append({ tr("Rotate Right"),
                            "rotateright",
                            QStringList(QKeySequence(Qt::Key_Up).toString()),

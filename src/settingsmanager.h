@@ -20,7 +20,8 @@ public:
         TitleBarDimensions = 4,
         TitleBarFileSize = 8,
         TitleBarAspectRatio = 16,
-        TitleBarApplicationName = 32
+        TitleBarApplicationName = 32,
+        TitleBarZoom = 64
     };
 
     enum class Setting {

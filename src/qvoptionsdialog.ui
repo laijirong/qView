@@ -207,6 +207,16 @@
                </property>
               </widget>
              </item>
+             <item>
+              <widget class="QCheckBox" name="titlebarZoomCheckbox">
+               <property name="toolTip">
+                <string>Changes the amount of information displayed in the titlebar</string>
+               </property>
+               <property name="text">
+                <string>Zoom &amp;percentage</string>
+               </property>
+              </widget>
+             </item>
             </layout>
            </widget>
           </item>

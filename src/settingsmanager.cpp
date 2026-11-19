@@ -22,7 +22,7 @@ static const SettingDefinition settingDefinitions[] = {
     // Window settings
     { SettingsManager::Setting::BgColorEnabled, true, "bgcolorenabled" },
     { SettingsManager::Setting::BgColor, "#212121", "bgcolor" },
-    { SettingsManager::Setting::TitleBarComponents, 63, "titlebarcomponents" },
+    { SettingsManager::Setting::TitleBarComponents, 127, "titlebarcomponents" },
     { SettingsManager::Setting::WindowResizeMode, 1, "windowresizemode" },
     { SettingsManager::Setting::MinWindowResizedPercentage, 20, "minwindowresizedpercentage" },
     { SettingsManager::Setting::MaxWindowResizedPercentage, 70, "maxwindowresizedpercentage" },

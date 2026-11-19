@@ -249,6 +249,9 @@ QMenu *ActionManager::buildViewMenu(bool addIcon, QWidget *parent)
     addCloneOfAction(viewMenu, "zoomout");
     addCloneOfAction(viewMenu, "resetzoom");
     addCloneOfAction(viewMenu, "originalsize");
+    addCloneOfAction(viewMenu, "zoomtoactualsize");
+    addCloneOfAction(viewMenu, "zoomto200");
+    addCloneOfAction(viewMenu, "fittowindow");
     viewMenu->addSeparator();
     addCloneOfAction(viewMenu, "rotateright");
     addCloneOfAction(viewMenu, "rotateleft");
@@ -595,6 +598,12 @@ void ActionManager::actionTriggered(QAction *triggeredAction, MainWindow *releva
         relevantWindow->resetZoom();
     } else if (key == "originalsize") {
         relevantWindow->originalSize();
+    } else if (key == "zoomtoactualsize") {
+        relevantWindow->zoomToActualSize();
+    } else if (key == "zoomto200") {
+        relevantWindow->zoomTo200Percent();
+    } else if (key == "fittowindow") {
+        relevantWindow->resetZoom();
     } else if (key == "rotateright") {
         relevantWindow->rotateRight();
     } else if (key == "rotateleft") {
@@ -727,6 +736,19 @@ void ActionManager::initializeActionLibrary()
     auto *originalSizeAction = new QAction(QIcon::fromTheme("zoom-original"), tr("Ori&ginal Size"));
     originalSizeAction->setData({ "disable" });
     actionLibrary.insert("originalsize", originalSizeAction);
+
+    auto *zoomToActualSizeAction =
+            new QAction(QIcon::fromTheme("zoom-original"), tr("Zoom to &100%"));
+    zoomToActualSizeAction->setData({ "disable" });
+    actionLibrary.insert("zoomtoactualsize", zoomToActualSizeAction);
+
+    auto *zoomTo200Action = new QAction(QIcon::fromTheme("zoom-original"), tr("Zoom to &200%"));
+    zoomTo200Action->setData({ "disable" });
+    actionLibrary.insert("zoomto200", zoomTo200Action);
+
+    auto *fitWindowAction = new QAction(QIcon::fromTheme("zoom-fit-best"), tr("&Fit to Window"));
+    fitWindowAction->setData({ "disable" });
+    actionLibrary.insert("fittowindow", fitWindowAction);
 
     auto *rotateRightAction =
             new QAction(QIcon::fromTheme("object-rotate-right"), tr("Rotate &Right"));
