@@ -62,6 +62,10 @@ target_link_libraries(actionmanagertests PRIVATE
     Qt${QT_VERSION_MAJOR}::Svg 
     Qt${QT_VERSION_MAJOR}::Test
 )
+if(QT_VERSION_MAJOR EQUAL 6)
+    # GPU-accelerated rendering viewport (QOpenGLWidget moved here in Qt 6)
+    target_link_libraries(actionmanagertests PRIVATE Qt6::OpenGLWidgets)
+endif()
 
 # Platform-specific libraries
 if(WIN32 AND NOT NO_WIN32)
