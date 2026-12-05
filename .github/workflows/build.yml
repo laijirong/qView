@@ -100,6 +100,8 @@ jobs:
     needs: build
     if: github.ref_name == 'main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Download all artifacts
         uses: actions/download-artifact@v4
