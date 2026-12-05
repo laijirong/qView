@@ -276,10 +276,9 @@ void QVImageCore::updateDisplayPixmap()
         return;
     }
 
-    const QSize cappedSize = loadedPixmap.size().scaled(textureLimit, textureLimit,
-                                                        Qt::KeepAspectRatio);
-    displayPixmap = loadedPixmap.scaled(cappedSize, Qt::KeepAspectRatio,
-                                        Qt::SmoothTransformation);
+    const QSize cappedSize =
+            loadedPixmap.size().scaled(textureLimit, textureLimit, Qt::KeepAspectRatio);
+    displayPixmap = loadedPixmap.scaled(cappedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 }
 
 void QVImageCore::loadEmptyPixmap()
@@ -587,11 +586,11 @@ QSize QVImageCore::getPreviewTargetSize(const QString &fileName) const
 void QVImageCore::startFullDecode(const QString &fileName, const QColorSpace &targetColorSpace)
 {
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    fullLoadFutureWatcher.setFuture(QtConcurrent::run(this, &QVImageCore::readFile, fileName,
-                                                      targetColorSpace, QSize()));
+    fullLoadFutureWatcher.setFuture(
+            QtConcurrent::run(this, &QVImageCore::readFile, fileName, targetColorSpace, QSize()));
 #else
-    fullLoadFutureWatcher.setFuture(QtConcurrent::run(&QVImageCore::readFile, this, fileName,
-                                                      targetColorSpace, QSize()));
+    fullLoadFutureWatcher.setFuture(
+            QtConcurrent::run(&QVImageCore::readFile, this, fileName, targetColorSpace, QSize()));
 #endif
 }
 

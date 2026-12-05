@@ -140,22 +140,18 @@ void SettingsManager::loadSettings()
         bool ok = false;
         switch (legacyTitleBarMode.toInt(&ok)) {
         case 0:
-            settings.setValue("titlebarcomponents",
-                              TitleBarApplicationName);
+            settings.setValue("titlebarcomponents", TitleBarApplicationName);
             break;
         case 1:
             settings.setValue("titlebarcomponents", TitleBarFileName);
             break;
         case 2:
-            settings.setValue("titlebarcomponents", TitleBarIndex
-                                                            | TitleBarFileName);
+            settings.setValue("titlebarcomponents", TitleBarIndex | TitleBarFileName);
             break;
         case 3:
-            settings.setValue("titlebarcomponents", TitleBarIndex
-                                                            | TitleBarFileName
-                                                            | TitleBarDimensions
-                                                            | TitleBarFileSize
-                                                            | TitleBarApplicationName);
+            settings.setValue("titlebarcomponents",
+                              TitleBarIndex | TitleBarFileName | TitleBarDimensions
+                                      | TitleBarFileSize | TitleBarApplicationName);
             break;
         default:
             break;

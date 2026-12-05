@@ -14,8 +14,8 @@
 #include <QGestureEvent>
 #include <QScrollBar>
 #if QT_VERSION >= QT_VERSION_CHECK(5, 4, 0)
-#include <QOpenGLWidget>
-#include <QOpenGLFunctions>
+#  include <QOpenGLWidget>
+#  include <QOpenGLFunctions>
 #endif
 
 // File-scope so AUTOMOC picks it up; see the moc include at the bottom of this file
@@ -62,9 +62,8 @@ QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
         auto *gpuViewport = new GpuViewport;
         setViewport(gpuViewport);
         setViewportUpdateMode(QGraphicsView::FullViewportUpdate);
-        connect(gpuViewport, &GpuViewport::textureLimitResolved, this, [this](int limit) {
-            imageCore.setTextureLimit(qMin(limit, 8192));
-        });
+        connect(gpuViewport, &GpuViewport::textureLimitResolved, this,
+                [this](int limit) { imageCore.setTextureLimit(qMin(limit, 8192)); });
         QTimer::singleShot(0, this, [this, gpuViewport]() {
             // The context is created on first show; if that failed, revert to raster
             if (!gpuViewport->isValid()) {
@@ -164,12 +163,12 @@ void QVGraphicsView::mousePressEvent(QMouseEvent *event)
 #ifdef COCOA_LOADED
         return QVCocoaFunctions::startSystemMove(window());
 #else
-#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+#  if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
         return window()->windowHandle()->startSystemMove();
-#else
+#  else
         Q_UNUSED(event)
         return false;
-#endif
+#  endif
 #endif
     };
 
@@ -180,9 +179,8 @@ void QVGraphicsView::mousePressEvent(QMouseEvent *event)
     };
 
     // Check for Ctrl/Cmd drag
-    if (event->button() == Qt::LeftButton &&
-        event->modifiers().testFlag(Qt::ControlModifier) &&
-        qvApp->getSettingsManager().getBool(SettingsManager::Setting::CtrlDragWindow)) {
+    if (event->button() == Qt::LeftButton && event->modifiers().testFlag(Qt::ControlModifier)
+        && qvApp->getSettingsManager().getBool(SettingsManager::Setting::CtrlDragWindow)) {
         const auto windowState = window()->windowState();
         if (!windowState.testFlag(Qt::WindowFullScreen)
             && !windowState.testFlag(Qt::WindowMaximized)) {
@@ -330,7 +328,7 @@ void QVGraphicsView::wheelEvent(QWheelEvent *event)
     if (yDelta == 0)
         return;
 
-    const qreal zoomAmountPerWheelClick = qvGetSettingInt(ScaleFactor)/100.0;
+    const qreal zoomAmountPerWheelClick = qvGetSettingInt(ScaleFactor) / 100.0;
     qreal zoomFactor = zoomAmountPerWheelClick;
     if (qvGetSettingBool(FractionalZoom) || touchDeviceDetected) {
         const qreal fractionalWheelClicks = qFabs(yDelta) / yScale;
@@ -403,12 +401,12 @@ void QVGraphicsView::postLoad()
 
 void QVGraphicsView::zoomIn(const QPoint &pos)
 {
-    zoom(qvGetSettingInt(ScaleFactor)/100.0 + 1, pos);
+    zoom(qvGetSettingInt(ScaleFactor) / 100.0 + 1, pos);
 }
 
 void QVGraphicsView::zoomOut(const QPoint &pos)
 {
-    zoom(qPow(qvGetSettingInt(ScaleFactor)/100.0 + 1, -1), pos);
+    zoom(qPow(qvGetSettingInt(ScaleFactor) / 100.0 + 1, -1), pos);
 }
 
 void QVGraphicsView::zoom(qreal scaleFactor, const QPoint &pos)
@@ -590,11 +588,10 @@ void QVGraphicsView::upgradeLoadedPixmapItem()
     const QRectF previousVisible = mapToScene(viewport()->rect()).boundingRect();
     QPointF centerFraction(0.5, 0.5);
     if (!previousImageRect.isEmpty()) {
-        centerFraction = QPointF(
-                (previousVisible.center().x() - previousImageRect.left())
-                        / previousImageRect.width(),
-                (previousVisible.center().y() - previousImageRect.top())
-                        / previousImageRect.height());
+        centerFraction = QPointF((previousVisible.center().x() - previousImageRect.left())
+                                         / previousImageRect.width(),
+                                 (previousVisible.center().y() - previousImageRect.top())
+                                         / previousImageRect.height());
         centerFraction.setX(qBound(0.0, centerFraction.x(), 1.0));
         centerFraction.setY(qBound(0.0, centerFraction.y(), 1.0));
     }
@@ -751,8 +748,7 @@ void QVGraphicsView::goToFile(const GoToFileMode &mode, int index)
         if (fileList.size() > 1) {
             int randomIndex;
             do {
-                randomIndex = QRandomGenerator::global()->bounded(
-                        int(fileList.size()));
+                randomIndex = QRandomGenerator::global()->bounded(int(fileList.size()));
             } while (randomIndex == newIndex);
             newIndex = randomIndex;
         }
@@ -773,8 +769,8 @@ void QVGraphicsView::goToFile(const GoToFileMode &mode, int index)
     // Track browsing direction for directional preloading
     switch (mode) {
     case GoToFileMode::constant:
-        imageCore.setPreloadDirection(
-                newIndex > getCurrentFileDetails().loadedIndexInFolder ? 1 : -1);
+        imageCore.setPreloadDirection(newIndex > getCurrentFileDetails().loadedIndexInFolder ? 1
+                                                                                             : -1);
         break;
     case GoToFileMode::next:
     case GoToFileMode::first:

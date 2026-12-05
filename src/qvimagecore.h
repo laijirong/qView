@@ -118,7 +118,11 @@ public:
     QPixmap matchCurrentRotation(const QPixmap &pixmapToRotate);
 
     // Maximum texture dimension in pixels for the display pixmap; 0 disables capping
-    void setTextureLimit(int limit) { textureLimit = limit; updateDisplayPixmap(); }
+    void setTextureLimit(int limit)
+    {
+        textureLimit = limit;
+        updateDisplayPixmap();
+    }
 
     QPixmap scaleExpensively(const int desiredWidth, const int desiredHeight);
     QPixmap scaleExpensively(const QSizeF desiredSize);
