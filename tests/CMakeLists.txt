@@ -85,9 +85,8 @@ target_compile_definitions(actionmanagertests PRIVATE
     QT_NO_FOREACH
 )
 
-if(NOT QV_DISABLE_ONLINE_VERSION_CHECK)
-    target_compile_definitions(actionmanagertests PRIVATE QV_DISABLE_ONLINE_VERSION_CHECK)
-endif()
+# Tests never perform online version checks
+target_compile_definitions(actionmanagertests PRIVATE QV_DISABLE_ONLINE_VERSION_CHECK)
 
 # Add the test
 add_test(NAME ActionManagerTests COMMAND actionmanagertests)

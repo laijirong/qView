@@ -81,13 +81,15 @@ public:
         ErrorData errorData;
         // True if this was decoded at a reduced preview size
         bool isPreview = false;
+        // File modification time in ms since epoch; part of the cache key
+        qint64 lastModified = 0;
     };
 
     explicit QVImageCore(QObject *parent = nullptr);
 
     void loadFile(const QString &fileName, bool isReloading = false);
-    ReadData readFile(const QString &fileName, const QColorSpace &targetColorSpace,
-                      const QSize &previewTargetSize = QSize());
+    static ReadData readFile(const QString &fileName, const QColorSpace &targetColorSpace,
+                             const QSize &previewTargetSize = QSize(), int largestDimension = 0);
     void loadPixmap(const ReadData &readData);
     void closeImage();
     QList<CompatibleFile> getCompatibleFiles(const QString &dirPath) const;
@@ -100,6 +102,7 @@ public:
     void setPreloadDirection(int direction) { preloadDirection = direction; }
     void addToCache(const ReadData &readImageAndFileInfo);
     static QString getPixmapCacheKey(const QString &absoluteFilePath, const qint64 &fileSize,
+                                     const qint64 &lastModified,
                                      const QColorSpace &targetColorSpace);
     QColorSpace getTargetColorSpace() const;
     QColorSpace detectDisplayColorSpace() const;
@@ -120,8 +123,11 @@ public:
     // Maximum texture dimension in pixels for the display pixmap; 0 disables capping
     void setTextureLimit(int limit)
     {
+        if (textureLimit == limit)
+            return;
         textureLimit = limit;
         updateDisplayPixmap();
+        emit displayPixmapUpdated();
     }
 
     QPixmap scaleExpensively(const int desiredWidth, const int desiredHeight);
@@ -142,6 +148,9 @@ signals:
     // Emitted when a background full-size decode replaces a preview pixmap
     void loadedPixmapUpgraded();
 
+    // Emitted when the display pixmap changes because the texture limit changed
+    void displayPixmapUpdated();
+
     void fileChanged();
 
 protected:
@@ -157,13 +166,15 @@ private:
     int textureLimit = 0;
     QMovie loadedMovie;
 
+    void dispatchPendingLoad();
+
     FileDetails currentFileDetails;
     int currentRotation;
 
     QFutureWatcher<ReadData> loadFutureWatcher;
     QFutureWatcher<ReadData> fullLoadFutureWatcher;
 
-    int colorSpaceConversion;
+    int colorSpaceConversion = 0;
 
     static QCache<QString, ReadData> imageCache;
 
@@ -173,6 +184,11 @@ private:
     QStringList lastFilesPreloaded;
     QStringList preloadFilesInProgress;
     QString waitingOnPreloadFile;
+    // File whose load was last requested; results for any other file are stale
+    QString requestedFilePath;
+    // Latest load request made while another load was in progress
+    QString pendingFilePath;
+    bool isPendingReload = false;
     // 1 = browsing forwards, -1 = backwards, 0 = unknown
     int preloadDirection = 0;
 

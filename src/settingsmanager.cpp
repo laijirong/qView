@@ -105,7 +105,7 @@ bool SettingsManager::loadTranslation() const
     if (lang == "en")
         return true;
 
-    QTranslator *translator = new QTranslator();
+    QTranslator *translator = new QTranslator(QCoreApplication::instance());
     bool success = translator->load("qview_" + lang + ".qm", QLatin1String(":/i18n"));
     if (success) {
         qInfo() << "Loaded translation" << lang;
@@ -120,12 +120,13 @@ void SettingsManager::loadSettings()
     settings.beginGroup("options");
     bool changed = false;
 
-    // Migrate the legacy preloadingmode (0=off, 1=adjacent, 2=extended) to the new keys
+    // Migrate the legacy preloadingmode (0=off, 1=adjacent, 2=extended) to the new keys,
+    // but never overwrite values the new keys already hold
     const QVariant legacyPreloadingMode = settings.value("preloadingmode");
     if (legacyPreloadingMode.isValid()) {
         bool ok = false;
         const int mode = legacyPreloadingMode.toInt(&ok);
-        if (ok) {
+        if (ok && !settings.contains("preloadingdistance")) {
             const int migratedDistance = mode == 0 ? 0 : mode == 1 ? 2 : 4;
             settings.setValue("preloadingdistance", migratedDistance);
             settings.setValue("preloadingdirectional", true);
@@ -137,27 +138,31 @@ void SettingsManager::loadSettings()
     // to the titlebarcomponents bitmask
     const QVariant legacyTitleBarMode = settings.value("titlebarmode");
     if (legacyTitleBarMode.isValid()) {
-        bool ok = false;
-        switch (legacyTitleBarMode.toInt(&ok)) {
-        case 0:
-            settings.setValue("titlebarcomponents", TitleBarApplicationName);
-            break;
-        case 1:
-            settings.setValue("titlebarcomponents", TitleBarFileName);
-            break;
-        case 2:
-            settings.setValue("titlebarcomponents", TitleBarIndex | TitleBarFileName);
-            break;
-        case 3:
-            settings.setValue("titlebarcomponents",
-                              TitleBarIndex | TitleBarFileName | TitleBarDimensions
-                                      | TitleBarFileSize | TitleBarApplicationName);
-            break;
-        default:
-            break;
+        if (!settings.contains("titlebarcomponents")) {
+            bool ok = false;
+            const int mode = legacyTitleBarMode.toInt(&ok);
+            if (ok) {
+                switch (mode) {
+                case 0:
+                    settings.setValue("titlebarcomponents", TitleBarApplicationName);
+                    break;
+                case 1:
+                    settings.setValue("titlebarcomponents", TitleBarFileName);
+                    break;
+                case 2:
+                    settings.setValue("titlebarcomponents", TitleBarIndex | TitleBarFileName);
+                    break;
+                case 3:
+                    settings.setValue("titlebarcomponents",
+                                      TitleBarIndex | TitleBarFileName | TitleBarDimensions
+                                              | TitleBarFileSize | TitleBarApplicationName);
+                    break;
+                default:
+                    break;
+                }
+            }
         }
-        if (ok)
-            settings.remove("titlebarmode");
+        settings.remove("titlebarmode");
     }
 
     // Get the meta enum for Setting

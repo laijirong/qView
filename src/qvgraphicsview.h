@@ -136,6 +136,8 @@ private:
     qreal currentScale;
     QSize scaledSize;
     bool isOriginalSize;
+    // Set once the GPU viewport's initializeGL has run
+    bool gpuInitialized = false;
     QPoint lastZoomEventPos;
     QPointF lastZoomRoundingError;
     QPointF lastScrollRoundingError;

@@ -496,11 +496,10 @@ static QString aspectRatioText(const QSize &size)
 
     int divisor = size.width();
     int remainder = size.height();
-    while (divisor != remainder) {
-        if (divisor > remainder)
-            divisor -= remainder;
-        else
-            remainder -= divisor;
+    while (remainder != 0) {
+        const int next = divisor % remainder;
+        divisor = remainder;
+        remainder = next;
     }
     const int reducedWidth = size.width() / divisor;
     const int reducedHeight = size.height() / divisor;

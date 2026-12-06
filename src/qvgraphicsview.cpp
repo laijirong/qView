@@ -62,14 +62,17 @@ QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
         auto *gpuViewport = new GpuViewport;
         setViewport(gpuViewport);
         setViewportUpdateMode(QGraphicsView::FullViewportUpdate);
-        connect(gpuViewport, &GpuViewport::textureLimitResolved, this,
-                [this](int limit) { imageCore.setTextureLimit(qMin(limit, 8192)); });
-        QTimer::singleShot(0, this, [this, gpuViewport]() {
-            // The context is created on first show; if that failed, revert to raster
-            if (!gpuViewport->isValid()) {
+        connect(gpuViewport, &GpuViewport::textureLimitResolved, this, [this](int limit) {
+            gpuInitialized = true;
+            imageCore.setTextureLimit(qMin(limit, 8192));
+        });
+        QTimer::singleShot(250, this, [this, gpuViewport]() {
+            // initializeGL runs when the widget is first shown; without it there is no
+            // usable context, so revert to raster. setViewport() owns and deletes the
+            // old viewport, so it must not be deleted manually here.
+            if (!gpuInitialized) {
                 imageCore.setTextureLimit(0);
                 setViewport(new QWidget);
-                gpuViewport->deleteLater();
             }
         });
     }
@@ -94,6 +97,11 @@ QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
             &QVGraphicsView::updateLoadedPixmapItem);
     connect(&imageCore, &QVImageCore::loadedPixmapUpgraded, this,
             &QVGraphicsView::upgradeLoadedPixmapItem);
+    connect(&imageCore, &QVImageCore::displayPixmapUpdated, this, [this]() {
+        // The texture limit resolved after an image was already shown
+        if (getCurrentFileDetails().isPixmapLoaded)
+            updateLoadedPixmapItem();
+    });
 
     // Should replace the other timer eventually
     expensiveScaleTimerNew = new QTimer(this);
@@ -552,12 +560,12 @@ void QVGraphicsView::updateFilteringMode()
 void QVGraphicsView::animatedFrameChanged(QRect rect)
 {
     Q_UNUSED(rect)
-
-    if (qvGetSettingBool(ScalingEnabled)) {
+    // Under the GPU viewport scaleExpensively() is a no-op, so frames must be applied
+    // directly or animations would freeze
+    if (qvGetSettingBool(ScalingEnabled) && !qobject_cast<QOpenGLWidget *>(viewport()))
         scaleExpensively();
-    } else {
+    else
         loadedPixmapItem->setPixmap(getLoadedMovie().currentPixmap());
-    }
 }
 
 void QVGraphicsView::updateLoadedPixmapItem()
@@ -579,7 +587,16 @@ void QVGraphicsView::upgradeLoadedPixmapItem()
     // A preview pixmap was replaced by the full-size decode; keep the user's zoom level
     // and approximate view position instead of resetting like a new file load would.
     if (isOriginalSize) {
-        originalSize();
+        // Re-apply 1:1 directly: originalSize() toggles back to fit when already at
+        // actual size, which would kick the user out of 100% right as the sharp image
+        // arrives
+        loadedPixmapItem->setPixmap(getDisplayPixmap());
+        scaledSize = loadedPixmapItem->boundingRect().size().toSize();
+        resetTransform();
+        centerOn(loadedPixmapItem);
+        zoomBasis = transform();
+        zoomBasisScaleFactor = 1.0;
+        absoluteTransform = transform();
         return;
     }
 
@@ -646,15 +663,15 @@ qreal QVGraphicsView::getCurrentZoomFactor() const
     if (!getCurrentFileDetails().isPixmapLoaded)
         return 0.0;
 
-    // absoluteTransform maps the displayed pixmap to fit and accumulates all zoom
+    // absoluteTransform maps the loaded pixmap size to fit and accumulates all zoom
     qreal factor = absoluteTransform.m11();
 
-    // The displayed pixmap can be a smaller preview or GPU-capped copy; scale the
-    // factor so it stays relative to the original image's pixels
-    const QPixmap &displayPixmap = getDisplayPixmap();
+    // The reference size can be a preview or GPU-capped size; convert the factor so it
+    // stays relative to the original image's pixels
     const QSize baseImageSize = getCurrentFileDetails().baseImageSize;
-    if (!displayPixmap.isNull() && baseImageSize.isValid() && displayPixmap.width() > 0)
-        factor *= qreal(displayPixmap.width()) / baseImageSize.width();
+    const QSize referenceSize = getCurrentFileDetails().loadedPixmapSize;
+    if (baseImageSize.isValid() && referenceSize.isValid() && baseImageSize.width() > 0)
+        factor *= qreal(referenceSize.width()) / baseImageSize.width();
 
     return factor;
 }
